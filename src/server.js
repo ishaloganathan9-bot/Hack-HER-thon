@@ -16,6 +16,8 @@ const profileRoutes = require('./routes/profileRoutes');
 app.use('/api/profile', profileRoutes);
 const productRoutes = require('./routes/productRoutes');
 app.use('/api/products', productRoutes);
+const ideaRoutes = require('./routes/ideaRoutes');
+app.use('/api/ideas', ideaRoutes);
 // Health check
 app.get('/', (req, res) => {
   res.json({
