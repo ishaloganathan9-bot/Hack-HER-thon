@@ -18,6 +18,12 @@ const productRoutes = require('./routes/productRoutes');
 app.use('/api/products', productRoutes);
 const ideaRoutes = require('./routes/ideaRoutes');
 app.use('/api/ideas', ideaRoutes);
+const swapRoutes = require('./routes/swapRoutes');
+app.use('/api/swaps', swapRoutes);
+const orderRoutes = require('./routes/orderRoutes');
+app.use('/api/orders', orderRoutes);
+const feedRoutes = require('./routes/feedRoutes');
+app.use('/api/feed', feedRoutes);
 // Health check
 app.get('/', (req, res) => {
   res.json({
