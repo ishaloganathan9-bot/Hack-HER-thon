@@ -2,39 +2,10 @@ const express = require('express');
 const cors = require('cors');
 require('dotenv').config();
 
-const pool = require('./config/db');
-
 const app = express();
 
 app.use(cors());
 app.use(express.json());
-
-// Routes
-const authRoutes = require('./routes/authRoutes');
-const profileRoutes = require('./routes/profileRoutes');
-const productRoutes = require('./routes/productRoutes');
-const ideaRoutes = require('./routes/ideaRoutes');
-const swapRoutes = require('./routes/swapRoutes');
-const orderRoutes = require('./routes/orderRoutes');
-const feedRoutes = require('./routes/feedRoutes');
-const partnerRoutes = require('./routes/partnerRoutes');
-const vouchRoutes = require('./routes/vouchRoutes');
-const shopRoutes = require('./routes/shopRoutes');
-const messageRoutes = require('./routes/messageRoutes');
-const festivalRoutes = require('./routes/festivalRoutes');
-
-app.use('/api/auth', authRoutes);
-app.use('/api/profile', profileRoutes);
-app.use('/api/products', productRoutes);
-app.use('/api/ideas', ideaRoutes);
-app.use('/api/swaps', swapRoutes);
-app.use('/api/orders', orderRoutes);
-app.use('/api/feed', feedRoutes);
-app.use('/api/partners', partnerRoutes);
-app.use('/api/vouch', vouchRoutes);
-app.use('/api/shop', shopRoutes);
-app.use('/api/messages', messageRoutes);
-app.use('/api/festivals', festivalRoutes);
 
 // Health check
 app.get('/', (req, res) => {
@@ -44,7 +15,31 @@ app.get('/', (req, res) => {
   });
 });
 
+// All Routes
+app.use('/api/auth',      require('./routes/authRoutes'));
+app.use('/api/feed',      require('./routes/feedRoutes'));
+app.use('/api/festivals', require('./routes/festivalRoutes'));
+app.use('/api/ideas',     require('./routes/ideaRoutes'));
+app.use('/api/messages',  require('./routes/messageRoutes'));
+app.use('/api/orders',    require('./routes/orderRoutes'));
+app.use('/api/partners',  require('./routes/partnerRoutes'));
+app.use('/api/products',  require('./routes/productRoutes'));
+app.use('/api/profile',   require('./routes/profileRoutes'));
+app.use('/api/shop',      require('./routes/shopRoutes'));
+app.use('/api/swaps',     require('./routes/swapRoutes'));
+app.use('/api/vouches',   require('./routes/vouchRoutes'));
+
+// 404 handler
+app.use((req, res) => {
+  res.status(404).json({
+    success: false,
+    message: 'Route not found'
+  });
+});
+
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
   console.log('Server running on http://localhost:' + PORT);
 });
+
+module.exports = app;
