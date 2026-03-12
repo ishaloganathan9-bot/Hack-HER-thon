@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Elevatia – My Profile</title>
+  <link rel="stylesheet" href="profile.css" />
+</head>
+<body>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav>
+    <div class="logo">✦ Elevatia</div>
+    <div class="nav-links">
+      <a href="home.html">🏠 Home</a>
+      <a href="marketplace.html">🛍️ Marketplace</a>
+      <a href="skillswap.html">🔄 Skill Swap</a>
+      <a href="ideaboard.html">💡 Idea Board</a>
+      <a href="quiz.html">✅ Quiz</a>
+      <a href="profile.html" class="active">👤 My Profile</a>
+    </div>
+  </nav>
+
+  <!-- ==================== PAGE HEADER ==================== -->
+  <div class="page-header">
+    <h1>👤 My Profile </h1>
+  </div>
+
+  <!-- ==================== SETUP FORM ==================== -->
+  <div class="section" id="setup-section">
+    <div class="form-card">
+
+      <h2>Set Up Your Profile</h2>
+      <p class="form-subtitle">Fill in the details below to create your profile!</p>
+
+      <div class="form-steps">
+        <div class="form-step-dot active"></div>
+        <div class="form-step-line"></div>
+        <div class="form-step-dot"></div>
+        <div class="form-step-line"></div>
+        <div class="form-step-dot"></div>
+      </div>
+
+      <!-- Your Name -->
+      <div class="form-group">
+        <label for="input-name">Your Name *</label>
+        <input type="text" id="input-name" placeholder="e.g. Meena Devi" />
+      </div>
+
+      <!-- Date of Birth -->
+      <div class="form-group">
+        <label for="input-dob">Date of Birth</label>
+        <input type="date" id="input-dob" />
+      </div>
+
+      <!-- City and State -->
+      <div class="form-row">
+        <div class="form-group">
+          <label for="input-city">City</label>
+          <input type="text" id="input-city" placeholder="e.g. Madurai" />
+        </div>
+        <div class="form-group">
+          <label for="input-state">State</label>
+          <input type="text" id="input-state" placeholder="e.g. Tamil Nadu" />
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label for="input-email">Email Address</label>
+        <input type="email" id="input-email" placeholder="e.g. meena@gmail.com" />
+      </div>
+
+      <!-- Phone -->
+      <div class="form-group">
+        <label for="input-phone">Phone Number</label>
+        <input type="tel" id="input-phone" placeholder="e.g. 9876543210" />
+      </div>
+
+      <!-- Bio -->
+      <div class="form-group">
+        <label for="input-desc">Bio</label>
+        <textarea id="input-desc" placeholder="Tell about yourself and your skills....."></textarea>
+      </div>
+
+      <button class="btn-golive" onclick="setupProfile()">
+        👤 Set Up Profile
+      </button>
+
+    </div>
+  </div>
+
+  <!-- ==================== LIVE PROFILE ==================== -->
+  <div class="section profile-live" id="live-section" style="display:none;">
+
+    <div style="
+      background: linear-gradient(135deg, rgba(200,56,90,0.15), rgba(255,182,200,0.10));
+      border: 1px solid rgba(255,182,200,0.35);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    ">
+      <span style="font-size:28px;">🎉</span>
+      <div>
+        <div style="font-size:15px; font-weight:800; color:#FFB6C8; margin-bottom:3px;">Profile Created Successfully!</div>
+        <div style="font-size:13px; color:rgba(255,240,245,0.65);">Your profile is now live on Elevatia. Welcome aboard! 🌸</div>
+      </div>
+    </div>
+
+    <div class="mini-stat">
+        <div class="mini-stat-value">0</div>
+        <div class="mini-stat-label">Connections</div>
+      </div>
+      <div class="mini-stat">
+        <div class="mini-stat-value">100%</div>
+        <div class="mini-stat-label">Profile Complete</div>
+      </div>
+    </div>
+
+    <div class="profile-top-card">
+      <div class="profile-avatar" id="live-avatar">M</div>
+        <div class="badge-row">
+          <span class="badge badge-green">🟢 Active</span>
+          <span class="badge badge-orange">🆕 New Member</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Description -->
+    <div style="margin-top:20px;">
+      <p id="live-desc"></p>
+    </div>
+
+  </div>
+
+  <footer>
+    <span>✦ Elevatia</span> — Built for women, by women
+    <br>
+    Hack'her'thon 3.0 | Team Elevatia | Sri Venkateswara College of Engineering
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+
+function setupProfile() {
+
+var name = document.getElementById('input-name').value.trim();
+var dob = document.getElementById('input-dob').value;
+var biz = document.getElementById('input-biz').value.trim();
+var city = document.getElementById('input-city').value.trim();
+var state = document.getElementById('input-state').value.trim();
+var category = document.getElementById('input-category').value;
+var phone = document.getElementById('input-phone').value.trim();
+var desc = document.getElementById('input-desc').value.trim();
+
+if (!name) { showToast('⚠️ Please enter your name!'); return; }
+if (!biz) { showToast('⚠️ Please enter your business name!'); return; }
+if (!category) { showToast('⚠️ Please select a category!'); return; }
+
+document.getElementById('live-biz-name').textContent = biz;
+document.getElementById('live-category').textContent = category;
+
+document.getElementById('live-meta').innerHTML =
+'👤 ' + name + ' · 📍 ' + (city || 'India') + (state ? ', ' + state : '');
+
+document.getElementById('live-avatar').textContent =
+name.charAt(0).toUpperCase();
+
+document.getElementById('live-desc').textContent =
+desc || 'A passionate entrepreneur from ' + (city || 'India') + '.';
+
+document.getElementById('sum-biz').textContent = biz;
+document.getElementById('sum-owner').textContent = name;
+document.getElementById('sum-cat').textContent = category;
+document.getElementById('sum-loc').textContent =
+(city || '') + (state ? ', ' + state : '');
+
+document.getElementById('sum-phone').textContent =
+phone || 'Not provided';
+
+var today = new Date();
+
+document.getElementById('sum-date').textContent =
+today.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+
+document.getElementById('setup-section').style.display='none';
+document.getElementById('live-section').style.display='block';
+
+window.scrollTo({top:0,behavior:'smooth'});
+}
+
+var toastTimer;
+
+function showToast(message){
+var toast=document.getElementById('toast');
+toast.textContent=message;
+toast.style.display='block';
+clearTimeout(toastTimer);
+toastTimer=setTimeout(function(){
+toast.style.display='none';
+},3000);
+}
+
+</script>
+
+<script src="script.js"></script>
+
+</body>
+</html>

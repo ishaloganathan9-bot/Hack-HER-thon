@@ -1,0 +1,323 @@
+/* ================================================
+   ELEVATIA — LOGIN PAGE STYLES
+================================================ */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #2D0A1F;
+  color: #FFF0F5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* NAVBAR */
+nav {
+  background-color: #2D0A1F;
+  border-bottom: 2px solid #FFB6C8;
+  padding: 0 30px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  flex-shrink: 0;
+}
+.logo {
+  font-size: 24px;
+  font-weight: 900;
+  background: linear-gradient(90deg, #FFB6C8, #C8385A);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 1px;
+}
+.nav-links { display: flex; gap: 8px; }
+.nav-links a {
+  text-decoration: none;
+  color: #FFF0F5;
+  border: 1px solid rgba(255, 182, 200, 0.35);
+  border-radius: 20px;
+  padding: 7px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+.nav-links a:hover,
+.nav-links a.active {
+  background: linear-gradient(135deg, #C8385A, #FFB6C8);
+  color: #2D0A1F;
+  border-color: transparent;
+}
+
+/* PAGE WRAP */
+.page-wrap {
+  display: flex;
+  flex: 1;
+  min-height: calc(100vh - 65px - 56px);
+}
+
+/* LEFT PANEL */
+.left-panel {
+  flex: 1;
+  background: linear-gradient(135deg, #2D0A1F 0%, #5C1A35 50%, #2D0A1F 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 40px;
+  border-right: 1px solid rgba(255, 182, 200, 0.15);
+  position: relative;
+  overflow: hidden;
+}
+.left-panel::before {
+  content: '';
+  position: absolute;
+  width: 350px; height: 350px;
+  background: radial-gradient(circle, rgba(255,182,200,0.08), transparent);
+  top: -80px; left: -80px;
+  border-radius: 50%;
+}
+.left-panel::after {
+  content: '';
+  position: absolute;
+  width: 250px; height: 250px;
+  background: radial-gradient(circle, rgba(200,56,90,0.08), transparent);
+  bottom: -60px; right: -60px;
+  border-radius: 50%;
+}
+.brand-content { max-width: 420px; position: relative; z-index: 1; }
+.brand-logo {
+  font-size: 28px; font-weight: 900;
+  background: linear-gradient(90deg, #FFB6C8, #C8385A);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 22px;
+}
+.brand-content h2 {
+  font-size: 32px; font-weight: 900;
+  color: #FFF0F5; line-height: 1.2; margin-bottom: 16px;
+}
+.brand-content p {
+  font-size: 15px; color: rgba(255,240,245,0.65);
+  line-height: 1.8; margin-bottom: 32px;
+}
+.feature-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 36px; }
+.feature-item {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 14px; color: rgba(255,240,245,0.8);
+  background: rgba(255,182,200,0.07);
+  border: 1px solid rgba(255,182,200,0.15);
+  border-radius: 12px; padding: 10px 16px; font-weight: 500;
+}
+.stats-row { display: flex; gap: 20px; }
+.stat {
+  text-align: center;
+  background: rgba(255,182,200,0.08);
+  border: 1px solid rgba(255,182,200,0.2);
+  border-radius: 14px; padding: 14px 20px; flex: 1;
+}
+.stat-num { font-size: 22px; font-weight: 900; color: #FFB6C8; margin-bottom: 4px; }
+.stat-lbl { font-size: 12px; color: rgba(255,240,245,0.5); }
+
+/* RIGHT PANEL */
+.right-panel {
+  width: 460px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  padding: 40px 32px;
+  background: #2D0A1F;
+}
+.form-box { width: 100%; max-width: 380px; }
+
+/* TABS */
+.form-tabs {
+  display: flex;
+  background: rgba(255,255,255,0.05);
+  border-radius: 14px; padding: 4px; margin-bottom: 28px;
+  border: 1px solid rgba(255,182,200,0.15);
+}
+.form-tab {
+  flex: 1; background: transparent; border: none;
+  border-radius: 10px; padding: 10px;
+  font-size: 14px; font-weight: 700;
+  color: rgba(255,240,245,0.5);
+  cursor: pointer; transition: all 0.2s;
+  font-family: 'Segoe UI', sans-serif;
+}
+.form-tab.active {
+  background: linear-gradient(135deg, #C8385A, #FFB6C8);
+  color: #2D0A1F;
+}
+
+/* WELCOME */
+.form-welcome { text-align: center; margin-bottom: 28px; }
+.welcome-icon { font-size: 40px; margin-bottom: 10px; }
+.form-welcome h3 { font-size: 22px; font-weight: 900; color: #FFF0F5; margin-bottom: 6px; }
+.form-welcome p  { font-size: 13px; color: rgba(255,240,245,0.55); }
+
+/* FORM GROUP */
+.form-group { margin-bottom: 16px; }
+.form-group label {
+  display: block;
+  font-size: 12px; font-weight: 700; color: #FFB6C8;
+  margin-bottom: 7px; letter-spacing: 0.5px; text-transform: uppercase;
+}
+
+/* ====================================================
+   ALL INPUT TYPES — text, email, password, tel
+   This is the key fix: email is now included
+==================================================== */
+.form-group input[type="text"],
+.form-group input[type="tel"],
+.form-group input[type="email"],
+.form-group input[type="password"] {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 182, 200, 0.25);
+  border-radius: 12px;
+  padding: 12px 16px;
+  color: #FFF0F5;
+  font-size: 14px;
+  font-family: 'Segoe UI', sans-serif;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.form-group input:focus {
+  border-color: rgba(255, 182, 200, 0.7);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.form-group input::placeholder {
+  color: rgba(255, 240, 245, 0.3);
+}
+
+/* Chrome autofill fix — stops the white flash */
+.form-group input:-webkit-autofill,
+.form-group input:-webkit-autofill:hover,
+.form-group input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0px 1000px #3d1228 inset;
+  -webkit-text-fill-color: #FFF0F5;
+  caret-color: #FFF0F5;
+  border: 1px solid rgba(255, 182, 200, 0.25);
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* PASSWORD WRAP — gives the box + eye button layout */
+.password-wrap {
+  position: relative;
+}
+.password-wrap input {
+  width: 100%;
+  padding-right: 48px;
+}
+.eye-btn {
+  position: absolute;
+  right: 12px; top: 50%;
+  transform: translateY(-50%);
+  background: none; border: none;
+  cursor: pointer; font-size: 16px;
+  color: rgba(255,182,200,0.6);
+  padding: 4px;
+}
+.eye-btn:hover { color: #FFB6C8; }
+
+/* INLINE ROW */
+.form-row-inline {
+  display: flex; justify-content: space-between;
+  align-items: center; margin-bottom: 20px;
+}
+.remember-label {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: rgba(255,240,245,0.6);
+  cursor: pointer; font-weight: 500;
+}
+.remember-label input[type="checkbox"] {
+  accent-color: #C8385A; width: 15px; height: 15px;
+}
+.forgot-link {
+  font-size: 13px; color: #FFB6C8;
+  text-decoration: none; font-weight: 600;
+}
+.forgot-link:hover { text-decoration: underline; }
+
+/* SUBMIT BUTTON */
+.submit-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #C8385A, #FFB6C8);
+  border: none; border-radius: 14px; padding: 14px;
+  font-size: 15px; font-weight: 800; color: #2D0A1F;
+  cursor: pointer;
+  box-shadow: 0 8px 28px rgba(200,56,90,0.4);
+  transition: all 0.25s;
+  font-family: 'Segoe UI', sans-serif;
+}
+.submit-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(200,56,90,0.55);
+}
+
+/* OTP BUTTON (kept for success screen links) */
+.otp-btn {
+  width: 100%;
+  background: transparent;
+  border: 1px solid rgba(255,182,200,0.35);
+  border-radius: 14px; padding: 13px;
+  font-size: 14px; font-weight: 600; color: #FFB6C8;
+  cursor: pointer; transition: all 0.2s;
+  font-family: 'Segoe UI', sans-serif;
+}
+.otp-btn:hover {
+  background: rgba(255,182,200,0.08);
+  border-color: rgba(255,182,200,0.6);
+}
+
+/* SWITCH TEXT */
+.switch-text {
+  text-align: center; margin-top: 22px;
+  font-size: 13px; color: rgba(255,240,245,0.5);
+}
+.switch-text a { color: #FFB6C8; font-weight: 700; text-decoration: none; }
+.switch-text a:hover { text-decoration: underline; }
+
+/* SUCCESS SCREEN */
+.success-content { text-align: center; padding: 20px 0; }
+.success-icon { font-size: 56px; margin-bottom: 16px; }
+.success-content h3 { font-size: 24px; font-weight: 900; color: #FFB6C8; margin-bottom: 10px; }
+.success-content p  { font-size: 14px; color: rgba(255,240,245,0.65); line-height: 1.7; }
+
+/* TOAST */
+.toast {
+  position: fixed; bottom: 28px; right: 28px;
+  background: #E8789A; color: #2D0A1F;
+  border-radius: 14px; padding: 14px 22px;
+  font-weight: 700; font-size: 14px;
+  z-index: 9999;
+  box-shadow: 0 8px 28px rgba(232,120,154,0.45);
+  display: none;
+  animation: slideUp 0.3s ease;
+}
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+/* FOOTER */
+footer {
+  text-align: center; padding: 16px 24px;
+  font-size: 12px; color: rgba(255,240,245,0.25);
+  border-top: 1px solid rgba(255,182,200,0.1);
+  flex-shrink: 0;
+}
+footer span { color: #FFB6C8; }
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .page-wrap   { flex-direction: column; }
+  .left-panel  { display: none; }
+  .right-panel { width: 100%; padding: 30px 20px; }
+  nav          { height: auto; padding: 12px 16px; flex-wrap: wrap; gap: 10px; }
+  .nav-links   { justify-content: center; }
+}

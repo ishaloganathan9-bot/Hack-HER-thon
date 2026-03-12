@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Elevatia – Readiness Quiz</title>
+
+  <!-- Link to the separate CSS file -->
+  <link rel="stylesheet" href="quiz.css" />
+
+</head>
+<body>
+
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav>
+    <div class="logo">✦ Elevatia</div>
+    <div class="nav-links">
+      <a href="home.html"                    >🏠 Home</a>
+      <a href="marketplace.html"             >🛍️ Marketplace</a>
+      <a href="skillswap.html"               >🔄 Skill Swap</a>
+      <a href="ideaboard.html"               >💡 Idea Board</a>
+      <a href="quiz.html"       class="active">✅ Quiz</a>
+      <a href="profile.html"                 >👤 My Profile</a>
+    </div>
+  </nav>
+
+
+  <!-- ==================== PAGE HEADER ==================== -->
+  <div class="page-header">
+    <h1>✅ Business Readiness Quiz</h1>
+    <p>Find out how ready you are to start or grow your business — takes 2 minutes!</p>
+  </div>
+
+
+  <!-- ==================== QUIZ WRAPPER ==================== -->
+  <div class="section">
+
+    <!-- ── INTRO SCREEN ── -->
+    <div id="intro-screen">
+      <div class="intro-card">
+        <div class="intro-icon">🚀</div>
+        <h2>Are You Ready to Launch?</h2>
+        <p>
+          This quiz helps you understand where you stand as a woman entrepreneur.
+          Answer 6 simple questions honestly — there are no wrong answers!
+          You will get a personalised score and next steps at the end.
+        </p>
+        <div class="intro-points">
+          <div class="intro-point">⏱️ Takes only 2 minutes</div>
+          <div class="intro-point">💛 6 simple questions</div>
+          <div class="intro-point">📊 Get your readiness score</div>
+          <div class="intro-point">🗺️ Personalised next steps</div>
+        </div>
+        <button class="start-btn" onclick="startQuiz()">Start the Quiz →</button>
+      </div>
+    </div>
+
+
+    <!-- ── QUIZ SCREEN ── -->
+    <div id="quiz-screen" style="display: none;">
+
+      <!-- Progress bar -->
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+      <div class="progress-label" id="progress-label">Question 1 of 6</div>
+
+      <!-- Question card -->
+      <div class="question-card" id="question-card">
+
+        <div class="q-number" id="q-number">Q1</div>
+        <div class="q-text"   id="q-text">Loading...</div>
+
+        <div class="options-list" id="options-list">
+          <!-- Options injected by JavaScript -->
+        </div>
+
+        <!-- Navigation buttons -->
+        <div class="nav-btns">
+          <button class="nav-btn prev-btn" id="prev-btn" onclick="prevQuestion()">← Back</button>
+          <button class="nav-btn next-btn" id="next-btn" onclick="nextQuestion()">Next →</button>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- ── RESULT SCREEN ── -->
+    <div id="result-screen" style="display: none;">
+
+      <div class="result-card">
+
+        <!-- Score circle -->
+        <div class="score-circle" id="score-circle">
+          <div class="score-number" id="score-number">0</div>
+          <div class="score-label">/ 60</div>
+        </div>
+
+        <!-- Result title and message -->
+        <div class="result-title"   id="result-title">Your Result</div>
+        <div class="result-message" id="result-message">Loading...</div>
+
+        <!-- Strength bars -->
+        <div class="strength-section">
+          <div class="strength-title">Your Readiness Breakdown</div>
+          <div id="strength-bars">
+            <!-- Injected by JavaScript -->
+          </div>
+        </div>
+
+        <!-- Next steps -->
+        <div class="next-steps-section">
+          <div class="next-steps-title">🗺️ Your Next Steps</div>
+          <div id="next-steps-list">
+            <!-- Injected by JavaScript -->
+          </div>
+        </div>
+
+        <!-- Action buttons -->
+        <div class="result-actions">
+          <a href="myshop.html" class="btn-primary">🚀 Set Up My Shop</a>
+          <button class="btn-outline" onclick="retakeQuiz()">Retake Quiz</button>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- end section -->
+
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer>
+    <span>✦ Elevatia</span> — Built for women, by women
+    <br>
+    Hack'her'thon 3.0 &nbsp;|&nbsp; Team Elevatia &nbsp;|&nbsp; Sri Venkateswara College of Engineering
+  </footer>
+
+
+  <!-- ==================== TOAST ==================== -->
+  <div class="toast" id="toast"></div>
+
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+
+    // ── All 6 Quiz Questions ──────────────────────────────
+    var questions = [
+      {
+        text    : 'Do you have a product or service you are ready to sell?',
+        topic   : 'Product Readiness',
+        options : [
+          { text: 'Yes, I have products ready to sell right now',   score: 10 },
+          { text: 'I have a product but I need to finalise it',     score: 7  },
+          { text: 'I have an idea but no product yet',              score: 4  },
+          { text: 'I am still thinking about what to make',         score: 1  }
+        ]
+      },
+      {
+        text    : 'How would you describe your pricing knowledge?',
+        topic   : 'Pricing Knowledge',
+        options : [
+          { text: 'I know my costs and have set my prices confidently', score: 10 },
+          { text: 'I have a rough idea of pricing but not sure',        score: 7  },
+          { text: 'I usually just match what others charge',            score: 4  },
+          { text: 'I have never thought about pricing',                 score: 1  }
+        ]
+      },
+      {
+        text    : 'Do you have any customers or people who want to buy from you?',
+        topic   : 'Customer Reach',
+        options : [
+          { text: 'Yes — I already have regular buyers',                     score: 10 },
+          { text: 'A few people have shown interest',                        score: 7  },
+          { text: 'My family and friends know about my products',            score: 4  },
+          { text: 'Nobody knows about my products yet',                      score: 1  }
+        ]
+      },
+      {
+        text    : 'How do you currently manage your business money?',
+        topic   : 'Financial Awareness',
+        options : [
+          { text: 'I keep proper records of income and expenses',            score: 10 },
+          { text: 'I roughly track what I earn and spend',                   score: 7  },
+          { text: 'I mix business money with personal money',                score: 4  },
+          { text: 'I do not track money at all',                             score: 1  }
+        ]
+      },
+      {
+        text    : 'How comfortable are you using a phone for your business?',
+        topic   : 'Digital Comfort',
+        options : [
+          { text: 'Very comfortable — I use WhatsApp, photos, and payments',  score: 10 },
+          { text: 'I can use WhatsApp and take photos',                       score: 7  },
+          { text: 'I use the phone for calls only',                           score: 4  },
+          { text: 'Someone else handles the phone for me',                    score: 1  }
+        ]
+      },
+      {
+        text    : 'Do you have a support system for your business?',
+        topic   : 'Support System',
+        options : [
+          { text: 'Yes — family supports me and I have a business partner',   score: 10 },
+          { text: 'My family supports me but I work alone',                   score: 7  },
+          { text: 'I manage on my own — no one knows yet',                    score: 4  },
+          { text: 'My family is not sure about my business plans',            score: 1  }
+        ]
+      }
+    ];
+
+    var currentQ  = 0;
+    var answers   = new Array(questions.length).fill(null); // stores score for each Q
+
+
+    // ── Start Quiz ────────────────────────────────────────
+    function startQuiz() {
+      document.getElementById('intro-screen').style.display = 'none';
+      document.getElementById('quiz-screen').style.display  = 'block';
+      showQuestion(0);
+    }
+
+
+    // ── Show a Question ───────────────────────────────────
+    function showQuestion(index) {
+      var q = questions[index];
+
+      document.getElementById('q-number').textContent    = 'Q' + (index + 1);
+      document.getElementById('q-text').textContent      = q.text;
+      document.getElementById('progress-label').textContent =
+        'Question ' + (index + 1) + ' of ' + questions.length;
+
+      // Update progress bar width
+      var pct = ((index) / questions.length) * 100;
+      document.getElementById('progress-bar').style.width = pct + '%';
+
+      // Show / hide Back button
+      document.getElementById('prev-btn').style.visibility =
+        index === 0 ? 'hidden' : 'visible';
+
+      // Change Next button text on last question
+      document.getElementById('next-btn').textContent =
+        index === questions.length - 1 ? 'See My Results ✅' : 'Next →';
+
+      // Build option buttons
+      var optionsHTML = '';
+      q.options.forEach(function(opt, i) {
+        var selected = (answers[index] === opt.score) ? 'selected' : '';
+        optionsHTML +=
+          '<button class="option-btn ' + selected + '" onclick="selectOption(this, ' + opt.score + ')">' +
+            opt.text +
+          '</button>';
+      });
+      document.getElementById('options-list').innerHTML = optionsHTML;
+    }
+
+
+    // ── Select an Option ──────────────────────────────────
+    function selectOption(btn, score) {
+      // Remove selected from all options
+      var allBtns = document.querySelectorAll('.option-btn');
+      allBtns.forEach(function(b) { b.classList.remove('selected'); });
+
+      // Mark this one as selected
+      btn.classList.add('selected');
+      answers[currentQ] = score;
+    }
+
+
+    // ── Next Question ────────────────────────────────────
+    function nextQuestion() {
+      if (answers[currentQ] === null) {
+        showToast('⚠️ Please choose an option first!');
+        return;
+      }
+
+      if (currentQ < questions.length - 1) {
+        currentQ++;
+        showQuestion(currentQ);
+      } else {
+        showResults();
+      }
+    }
+
+
+    // ── Previous Question ─────────────────────────────────
+    function prevQuestion() {
+      if (currentQ > 0) {
+        currentQ--;
+        showQuestion(currentQ);
+      }
+    }
+
+
+    // ── Show Results ──────────────────────────────────────
+    function showResults() {
+      // Calculate total score
+      var total = answers.reduce(function(sum, s) { return sum + (s || 0); }, 0);
+
+      // Hide quiz, show results
+      document.getElementById('quiz-screen').style.display   = 'none';
+      document.getElementById('result-screen').style.display = 'block';
+
+      // Fill score
+      document.getElementById('score-number').textContent = total;
+
+      // Set score circle colour based on score
+      var circle = document.getElementById('score-circle');
+      if      (total >= 50) { circle.className = 'score-circle score-high';   }
+      else if (total >= 30) { circle.className = 'score-circle score-medium'; }
+      else                  { circle.className = 'score-circle score-low';    }
+
+      // Result title and message
+      var title, message, steps;
+      if (total >= 50) {
+        title   = '🌟 You\'re Business Ready!';
+        message = 'Excellent! You have most of the pieces in place. You are ready to go live and start selling. Elevatia is the perfect launchpad for you!';
+        steps   = [
+          '🚀 Set up your shop on Elevatia today — takes 3 minutes',
+          '📸 Add photos of your products',
+          '📣 Share your shop link on WhatsApp with 10 people',
+          '💡 Post your big ideas on the Idea Board to protect them'
+        ];
+      } else if (total >= 30) {
+        title   = '💪 Almost There!';
+        message = 'You are on the right path! You have some great foundations. A few more steps and you will be fully ready to launch your business.';
+        steps   = [
+          '📖 Take our free pricing mini-guide',
+          '🔄 Find a skill swap partner to fill your gaps',
+          '📝 Post your idea on the Idea Board to get feedback',
+          '✅ Retake this quiz in 2 weeks to track your progress'
+        ];
+      } else {
+        title   = '🌱 Just Getting Started!';
+        message = 'Everyone starts somewhere! You have a dream and that is powerful. Elevatia has all the tools and community support to help you grow step by step.';
+        steps   = [
+          '💡 Write down your business idea on the Idea Board',
+          '🔄 Visit the Skill Swap Board — find someone to learn from',
+          '👩‍🏫 Book a free Mentor Slot from an experienced woman',
+          '✅ Retake this quiz after one month to see your growth!'
+        ];
+      }
+
+      document.getElementById('result-title').textContent   = title;
+      document.getElementById('result-message').textContent = message;
+
+      // Build next steps list
+      var stepsHTML = '';
+      steps.forEach(function(step) {
+        stepsHTML += '<div class="next-step-item">' + step + '</div>';
+      });
+      document.getElementById('next-steps-list').innerHTML = stepsHTML;
+
+      // Build strength bars — one per question
+      var barsHTML = '';
+      questions.forEach(function(q, i) {
+        var score   = answers[i] || 0;
+        var pct     = (score / 10) * 100;
+        var barClass = pct >= 70 ? 'bar-high' : (pct >= 40 ? 'bar-medium' : 'bar-low');
+        barsHTML +=
+          '<div class="strength-row">' +
+            '<div class="strength-name">' + q.topic + '</div>' +
+            '<div class="strength-bar-wrap">' +
+              '<div class="strength-bar ' + barClass + '" style="width:' + pct + '%"></div>' +
+            '</div>' +
+            '<div class="strength-score">' + score + '/10</div>' +
+          '</div>';
+      });
+      document.getElementById('strength-bars').innerHTML = barsHTML;
+    }
+
+
+    // ── Retake Quiz ───────────────────────────────────────
+    function retakeQuiz() {
+      currentQ = 0;
+      answers  = new Array(questions.length).fill(null);
+      document.getElementById('result-screen').style.display = 'none';
+      document.getElementById('quiz-screen').style.display   = 'block';
+      showQuestion(0);
+    }
+
+
+    // ── Toast Notification ────────────────────────────────
+    var toastTimer;
+    function showToast(message) {
+      var toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.style.display = 'block';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() {
+        toast.style.display = 'none';
+      }, 3000);
+    }
+
+  </script>
+
+
+</body>
+</html>

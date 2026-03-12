@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Elevatia – Login</title>
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+
+  <nav>
+    <div class="logo">✦ Elevatia</div>
+    <div class="nav-links">
+      <a href="login.html" class="active">🔐 Login</a>
+      <a href="home.html">🏠 Home</a>
+    </div>
+  </nav>
+
+  <div class="page-wrap">
+
+    <!-- Left panel -->
+    <div class="left-panel">
+      <div class="brand-content">
+        <div class="brand-logo">✦ Elevatia</div>
+        <h2>Built for Women.<br>Built for Growth.</h2>
+        <p>
+          A platform where semi-urban women entrepreneurs
+          go live in 3 minutes, swap skills, protect ideas,
+          and build businesses — completely free.
+        </p>
+        <div class="feature-list">
+          <div class="feature-item">🚀 Set up your shop in 3 minutes</div>
+          <div class="feature-item">🔄 Swap skills — no money needed</div>
+          <div class="feature-item">🔒 Timestamp &amp; protect your ideas</div>
+          <div class="feature-item">📄 Auto Business Summary Card</div>
+          <div class="feature-item">👩‍🏫 Free mentor slots</div>
+        </div>
+        <div class="stats-row">
+          <div class="stat">
+            <div class="stat-num">1,240+</div>
+            <div class="stat-lbl">Women</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">₹0</div>
+            <div class="stat-lbl">Cost</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">3 min</div>
+            <div class="stat-lbl">Setup</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right panel -->
+    <div class="right-panel">
+      <div class="form-box">
+
+        <div class="form-tabs">
+          <button class="form-tab active" id="tab-login"  onclick="switchForm('login')">Login</button>
+          <button class="form-tab"        id="tab-signup" onclick="switchForm('signup')">Sign Up</button>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <div id="login-form">
+
+          <div class="form-welcome">
+            <div class="welcome-icon">👋</div>
+            <h3>Welcome Back!</h3>
+            <p>Login to continue your entrepreneurship journey</p>
+          </div>
+
+          <!-- EMAIL — wrapped in password-wrap so it gets the same box -->
+          <div class="form-group">
+            <label for="login-email">Email Address</label>
+            <div class="password-wrap">
+              <input
+                type="email"
+                id="login-email"
+                placeholder="e.g. meena@gmail.com"
+              />
+            </div>
+          </div>
+
+          <!-- PASSWORD -->
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <div class="password-wrap">
+              <input
+                type="password"
+                id="login-password"
+                placeholder="Enter your password"
+              />
+              <button class="eye-btn" onclick="togglePassword('login-password', this)">👁</button>
+            </div>
+          </div>
+
+          <div class="form-row-inline">
+            <label class="remember-label">
+              <input type="checkbox" id="remember" />
+              Remember me
+            </label>
+            <a href="#" class="forgot-link" onclick="showToast('Password reset link sent to your email! 📧')">
+              Forgot Password?
+            </a>
+          </div>
+
+          <button class="submit-btn" onclick="handleLogin()">
+            🔐 Login to Elevatia
+          </button>
+
+          <div class="switch-text">
+            Don't have an account?
+            <a href="#" onclick="switchForm('signup')">Sign Up Free →</a>
+          </div>
+
+        </div>
+
+        <!-- SIGNUP FORM -->
+        <div id="signup-form" style="display: none;">
+
+          <div class="form-welcome">
+            <div class="welcome-icon">🌸</div>
+            <h3>Join Elevatia!</h3>
+            <p>Create your free account and go live in minutes</p>
+          </div>
+
+          <div class="form-group">
+            <label for="signup-name">Your Full Name</label>
+            <div class="password-wrap">
+              <input
+                type="text"
+                id="signup-name"
+                placeholder="e.g. Meena Devi"
+              />
+            </div>
+          </div>
+
+          <!-- EMAIL — wrapped in password-wrap -->
+          <div class="form-group">
+            <label for="signup-email">Email Address</label>
+            <div class="password-wrap">
+              <input
+                type="email"
+                id="signup-email"
+                placeholder="e.g. meena@gmail.com"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="signup-password">Create Password</label>
+            <div class="password-wrap">
+              <input
+                type="password"
+                id="signup-password"
+                placeholder="Min 6 characters"
+              />
+              <button class="eye-btn" onclick="togglePassword('signup-password', this)">👁</button>
+            </div>
+          </div>
+
+          <button class="submit-btn" onclick="handleSignup()">
+            🌸 Create Free Account
+          </button>
+
+          <div class="switch-text">
+            Already have an account?
+            <a href="#" onclick="switchForm('login')">Login →</a>
+          </div>
+
+        </div>
+
+        <!-- SUCCESS SCREEN -->
+        <div id="success-screen" style="display: none;">
+          <div class="success-content">
+            <div class="success-icon">🎉</div>
+            <h3 id="success-title">Welcome to Elevatia!</h3>
+            <p id="success-msg">You are now logged in. Let's build your business!</p>
+            <a href="home.html" class="submit-btn" style="display:block; text-align:center; text-decoration:none; margin-top:20px;">
+              Go to Home →
+            </a>
+            <a href="profile.html" class="otp-btn" style="display:block; text-align:center; text-decoration:none; margin-top:12px;">
+              Set Up My Shop 🚀
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <span>✦ Elevatia</span> — Built for women, by women
+    &nbsp;|&nbsp; Hack'her'thon 3.0 &nbsp;|&nbsp; Team Elevatia, SVCE
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    function switchForm(tab) {
+      document.getElementById('login-form').style.display  = tab === 'login'  ? 'block' : 'none';
+      document.getElementById('signup-form').style.display = tab === 'signup' ? 'block' : 'none';
+      document.getElementById('tab-login').classList.toggle('active',  tab === 'login');
+      document.getElementById('tab-signup').classList.toggle('active', tab === 'signup');
+    }
+
+    function isValidEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    function handleLogin() {
+      var email    = document.getElementById('login-email').value.trim();
+      var password = document.getElementById('login-password').value.trim();
+      if (!email)                { showToast('⚠️ Please enter your email address!'); return; }
+      if (!isValidEmail(email))  { showToast('⚠️ Please enter a valid email address!'); return; }
+      if (!password)             { showToast('⚠️ Please enter your password!'); return; }
+      document.getElementById('login-form').style.display     = 'none';
+      document.getElementById('success-screen').style.display = 'block';
+      document.getElementById('success-title').textContent    = 'Welcome Back! 👋';
+      document.getElementById('success-msg').textContent      = 'You are logged in successfully. Let\'s continue your journey!';
+    }
+
+    function handleSignup() {
+      var name     = document.getElementById('signup-name').value.trim();
+      var email    = document.getElementById('signup-email').value.trim();
+      var city     = document.getElementById('signup-city').value.trim();
+      var password = document.getElementById('signup-password').value.trim();
+      var agreed   = document.getElementById('agree-terms').checked;
+      if (!name)                 { showToast('⚠️ Please enter your name!'); return; }
+      if (!email)                { showToast('⚠️ Please enter your email address!'); return; }
+      if (!isValidEmail(email))  { showToast('⚠️ Please enter a valid email address!'); return; }
+      if (!password || password.length < 6) { showToast('⚠️ Password must be at least 6 characters!'); return; }
+      if (!agreed)               { showToast('⚠️ Please agree to the Terms & Conditions!'); return; }
+      document.getElementById('signup-form').style.display    = 'none';
+      document.getElementById('success-screen').style.display = 'block';
+      document.getElementById('success-title').textContent    = 'Welcome, ' + name + '! 🌸';
+      document.getElementById('success-msg').textContent      = 'Your account is created! Set up your shop and go live in 3 minutes.';
+    }
+
+    function togglePassword(inputId, btn) {
+      var input = document.getElementById(inputId);
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = '🙈';
+      } else {
+        input.type = 'password';
+        btn.textContent = '👁';
+      }
+    }
+
+    var toastTimer;
+    function showToast(message) {
+      var toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.style.display = 'block';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() { toast.style.display = 'none'; }, 3000);
+    }
+  </script>
+  <script src="script.js"></script>
+
+</body>
+</html>

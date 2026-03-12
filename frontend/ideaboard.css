@@ -1,0 +1,484 @@
+/* ================================================
+   ELEVATIA — IDEA BOARD PAGE STYLES
+   File: ideaboard.css
+   Link this in ideaboard.html using:
+   <link rel="stylesheet" href="ideaboard.css">
+================================================ */
+
+
+/* ===== 1. RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+/* ===== 2. BODY ===== */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #2D0A1F;
+  color: #FFF0F5;
+}
+
+
+/* ===== 3. NAVBAR ===== */
+nav {
+  background-color: #2D0A1F;
+  border-bottom: 2px solid #FFB6C8;
+  padding: 0 30px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 900;
+  background: linear-gradient(90deg, #FFB6C8, #C8385A);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 1px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #FFF0F5;
+  border: 1px solid rgba(255, 182, 200, 0.35);
+  border-radius: 20px;
+  padding: 7px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  background: linear-gradient(135deg, #C8385A, #FFB6C8);
+  color: #2D0A1F;
+  border-color: transparent;
+}
+
+
+/* ===== 4. PAGE HEADER ===== */
+.page-header {
+  background: linear-gradient(135deg, #2D0A1F 0%, #5C1A35 50%, #2D0A1F 100%);
+  text-align: center;
+  padding: 50px 24px 40px;
+  border-bottom: 1px solid rgba(255, 182, 200, 0.2);
+}
+
+.page-header h1 {
+  font-size: 34px;
+  font-weight: 900;
+  background: linear-gradient(135deg, #ffffff, #FFB6C8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 10px;
+}
+
+.page-header p {
+  font-size: 15px;
+  color: rgba(255, 240, 245, 0.6);
+}
+
+
+/* ===== 5. SECTION WRAPPER ===== */
+.section {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+.section-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #FFB6C8;
+  margin-bottom: 0;
+}
+
+
+/* ===== 6. INFO BANNER ===== */
+.info-banner {
+  background: rgba(232, 120, 154, 0.08);
+  border: 1px solid rgba(232, 120, 154, 0.3);
+  border-radius: 14px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  font-size: 13px;
+  color: rgba(255, 240, 245, 0.75);
+  line-height: 1.7;
+}
+
+.info-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.info-banner strong {
+  color: #E8789A;
+  font-size: 14px;
+}
+
+
+/* ===== 7. POST IDEA CARD ===== */
+.post-idea-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 182, 200, 0.2);
+  border-radius: 18px;
+  padding: 26px 24px;
+}
+
+.post-idea-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: #FFF0F5;
+  margin-bottom: 20px;
+}
+
+
+/* ===== 8. FORM ELEMENTS ===== */
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #FFB6C8;
+  margin-bottom: 7px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 182, 200, 0.25);
+  border-radius: 12px;
+  padding: 12px 16px;
+  color: #FFF0F5;
+  font-size: 14px;
+  font-family: 'Segoe UI', sans-serif;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: rgba(255, 182, 200, 0.7);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: rgba(255, 240, 245, 0.3);
+}
+
+.form-group select option {
+  background: #2D0A1F;
+  color: #FFF0F5;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+/* Post button */
+.post-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #C8385A, #FFB6C8);
+  border: none;
+  border-radius: 14px;
+  padding: 14px;
+  font-size: 15px;
+  font-weight: 800;
+  color: #2D0A1F;
+  cursor: pointer;
+  margin-top: 4px;
+  box-shadow: 0 8px 28px rgba(200, 56, 90, 0.4);
+  transition: all 0.25s;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.post-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(200, 56, 90, 0.55);
+}
+
+
+/* ===== 9. IDEAS HEADER ROW (title + sort) ===== */
+.ideas-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.sort-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: rgba(255, 240, 245, 0.5);
+}
+
+.sort-select {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 182, 200, 0.25);
+  border-radius: 10px;
+  padding: 6px 12px;
+  color: #FFF0F5;
+  font-size: 13px;
+  font-family: 'Segoe UI', sans-serif;
+  outline: none;
+  cursor: pointer;
+}
+
+.sort-select option {
+  background: #2D0A1F;
+}
+
+
+/* ===== 10. IDEA CARD ===== */
+.idea-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 182, 200, 0.13);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 14px;
+  transition: all 0.2s;
+}
+
+.idea-card:hover {
+  border-color: rgba(255, 182, 200, 0.35);
+  background: rgba(255, 255, 255, 0.07);
+  transform: translateX(4px);
+}
+
+/* Newly posted idea glows briefly */
+.idea-card.new-card {
+  border-color: rgba(255, 182, 200, 0.5);
+  background: rgba(255, 182, 200, 0.06);
+  animation: glowIn 0.5s ease;
+}
+
+@keyframes glowIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.idea-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+
+/* ===== 11. IDEA TOP ROW (category + timestamp) ===== */
+.idea-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Category tags — coloured by type */
+.idea-category {
+  display: inline-block;
+  border-radius: 10px;
+  padding: 3px 12px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.cat-food {
+  background: rgba(50, 205, 100, 0.15);
+  border: 1px solid rgba(50, 205, 100, 0.35);
+  color: #FF85A1;
+}
+
+.cat-wellness {
+  background: rgba(232, 120, 154, 0.15);
+  border: 1px solid rgba(232, 120, 154, 0.35);
+  color: #E8789A;
+}
+
+.cat-eco {
+  background: rgba(80, 200, 80, 0.15);
+  border: 1px solid rgba(80, 200, 80, 0.35);
+  color: #E8789A;
+}
+
+.cat-textiles {
+  background: rgba(200, 56, 90, 0.15);
+  border: 1px solid rgba(200, 56, 90, 0.35);
+  color: #C8385A;
+}
+
+.cat-tech {
+  background: rgba(170, 102, 255, 0.15);
+  border: 1px solid rgba(170, 102, 255, 0.35);
+  color: #FFB6C8;
+}
+
+.cat-education {
+  background: rgba(255, 133, 161, 0.15);
+  border: 1px solid rgba(255, 133, 161, 0.35);
+  color: #FF85A1;
+}
+
+.cat-general {
+  background: rgba(255, 182, 200, 0.15);
+  border: 1px solid rgba(255, 182, 200, 0.35);
+  color: #FFB6C8;
+}
+
+/* Timestamp label */
+.idea-time {
+  font-size: 11px;
+  color: rgba(232, 120, 154, 0.7);
+  font-weight: 600;
+}
+
+
+/* ===== 12. IDEA CONTENT ===== */
+.idea-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: #FFF0F5;
+  line-height: 1.4;
+}
+
+.idea-author {
+  font-size: 12px;
+  color: rgba(255, 182, 200, 0.7);
+  font-weight: 600;
+}
+
+.idea-desc {
+  font-size: 13px;
+  color: rgba(255, 240, 245, 0.6);
+  line-height: 1.65;
+}
+
+
+/* ===== 13. VOTE SECTION ===== */
+.idea-vote {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.vote-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 182, 200, 0.25);
+  border-radius: 10px;
+  width: 38px;
+  height: 38px;
+  font-size: 16px;
+  color: #FFB6C8;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vote-btn:hover {
+  background: rgba(255, 182, 200, 0.2);
+  border-color: #FFB6C8;
+  transform: scale(1.1);
+}
+
+/* ── LIKED state — button turns pink when voted ── */
+.vote-btn.voted {
+  background: rgba(200, 56, 90, 0.25);
+  border-color: #C8385A;
+  color: #FFB6C8;
+  box-shadow: 0 0 10px rgba(200, 56, 90, 0.3);
+}
+
+.vote-count {
+  font-size: 16px;
+  font-weight: 900;
+  color: #FFB6C8;
+}
+
+
+/* ===== 14. TOAST NOTIFICATION ===== */
+.toast {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  background: #E8789A;
+  color: #2D0A1F;
+  border-radius: 14px;
+  padding: 14px 22px;
+  font-weight: 700;
+  font-size: 14px;
+  z-index: 9999;
+  box-shadow: 0 8px 28px rgba(232, 120, 154, 0.45);
+  display: none;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+
+/* ===== 15. FOOTER ===== */
+footer {
+  text-align: center;
+  padding: 30px 24px;
+  font-size: 13px;
+  color: rgba(255, 240, 245, 0.3);
+  border-top: 1px solid rgba(255, 182, 200, 0.1);
+  margin-top: 10px;
+  line-height: 1.8;
+}
+
+footer span {
+  color: #FFB6C8;
+}
+
+
+/* ===== 16. MOBILE RESPONSIVE ===== */
+@media (max-width: 600px) {
+  nav             { height: auto; padding: 12px 16px; flex-wrap: wrap; gap: 10px; }
+  .nav-links      { justify-content: center; }
+  .section        { padding: 24px 16px; }
+  .page-header h1 { font-size: 26px; }
+  .idea-card      { flex-direction: column; }
+  .idea-vote      { flex-direction: row; align-items: center; gap: 10px; }
+  .ideas-header   { flex-direction: column; align-items: flex-start; }
+}

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Elevatia – Idea Board</title>
+  <link rel="stylesheet" href="ideaboard.css" />
+</head>
+<body>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav>
+    <div class="logo">✦ Elevatia</div>
+    <div class="nav-links">
+      <a href="home.html"                      >🏠 Home</a>
+      <a href="marketplace.html"               >🛍️ Marketplace</a>
+      <a href="skillswap.html"                 >🔄 Skill Swap</a>
+      <a href="ideaboard.html" class="active"  >💡 Idea Board</a>
+      <a href="quiz.html"                      >✅ Quiz</a>
+      <a href="profile.html"                   >👤 My Profile</a>
+    </div>
+  </nav>
+
+  <!-- ==================== PAGE HEADER ==================== -->
+  <div class="page-header">
+    <h1>💡 Idea Board</h1>
+    <p>Post your business idea — it gets auto-timestamped to protect it from theft</p>
+  </div>
+
+  <!-- ==================== INFO BANNER ==================== -->
+  <div class="section" style="padding-bottom: 0;">
+    <div class="info-banner">
+      <span class="info-icon">🔒</span>
+      <div>
+        <strong>Your ideas are protected!</strong><br>
+        Every idea you post is given a timestamp from our server — not your phone clock —
+        so it cannot be faked or changed. This proves YOU came up with it first.
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== POST AN IDEA FORM ==================== -->
+  <div class="section" style="padding-bottom: 0;">
+    <div class="post-idea-card">
+
+      <div class="post-idea-title">✨ Share Your Business Idea</div>
+
+      <div class="form-group">
+        <label for="idea-input">Your Idea</label>
+        <textarea
+          id="idea-input"
+          placeholder="Describe your business idea... e.g. Herbal hair oil using local plants from my village"
+        ></textarea>
+      </div>
+
+
+      
+      <!-- Category -->
+      <div class="form-group">
+        <label for="input-category">Business Category *</label>
+        <select id="input-category">
+          <option value="">Select Category</option>
+          <option value="Textiles">Textiles</option>
+          <option value="Handicrafts">Handicrafts</option>
+          <option value="Food Products">Food Products</option>
+          <option value="Jewellery">Jewellery</option>
+          <option value="Beauty Products">Beauty Products</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="idea-author">Your Name</label>
+        <input type="text" id="idea-author" placeholder="e.g. Priya S" />
+      </div>
+
+      <button class="post-btn" onclick="postIdea()">
+        🔒 Post &amp; Timestamp My Idea
+      </button>
+
+    </div>
+  </div>
+
+  <!-- ==================== IDEAS LIST ==================== -->
+  <div class="section">
+    <div class="ideas-header">
+      <div class="section-title">📋 Posted Ideas</div>
+      <div class="sort-row">
+        <label>Sort by:</label>
+        <select id="sort-select" onchange="sortIdeas()" class="sort-select">
+          <option value="newest">Newest First</option>
+          <option value="votes">Most Votes</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="ideas-list">
+
+      <!-- ── IDEA 1 ── -->
+      <div class="idea-card" data-votes="19" data-time="1709629200" data-id="idea-1">
+        <div class="idea-left">
+          <div class="idea-top">
+            <span class="idea-category cat-food">🍱 Food</span>
+            <span class="idea-time">🔒 Timestamped: 5 Mar 2025, 9:40 AM</span>
+          </div>
+          <div class="idea-title">Regional Recipe eBook Co-op</div>
+          <div class="idea-author">by Meena D</div>
+          <div class="idea-desc">
+            A group of women from different states each contribute their best
+            regional recipes to create and sell a shared eBook online.
+          </div>
+        </div>
+        <div class="idea-vote">
+          <button class="vote-btn" onclick="toggleVote(this)">▲</button>
+          <div class="vote-count">19</div>
+        </div>
+      </div>
+
+      <!-- ── IDEA 2 ── -->
+      <div class="idea-card" data-votes="12" data-time="1709542800" data-id="idea-2">
+        <div class="idea-left">
+          <div class="idea-top">
+            <span class="idea-category cat-wellness">🌿 Wellness</span>
+            <span class="idea-time">🔒 Timestamped: 1 Mar 2025, 10:22 AM</span>
+          </div>
+          <div class="idea-title">Herbal Hair Oil with Local Herbs</div>
+          <div class="idea-author">by Shanti V</div>
+          <div class="idea-desc">
+            Making and selling herbal hair oil using locally available plants
+            like hibiscus, neem and curry leaves — organic and affordable.
+          </div>
+        </div>
+        <div class="idea-vote">
+          <button class="vote-btn" onclick="toggleVote(this)">▲</button>
+          <div class="vote-count">12</div>
+        </div>
+      </div>
+
+      <!-- ── IDEA 3 ── -->
+      <div class="idea-card" data-votes="8" data-time="1709715600" data-id="idea-3">
+        <div class="idea-left">
+          <div class="idea-top">
+            <span class="idea-category cat-eco">🌱 Eco</span>
+            <span class="idea-time">🔒 Timestamped: 3 Mar 2025, 3:15 PM</span>
+          </div>
+          <div class="idea-title">Bamboo Straw Subscription Box</div>
+          <div class="idea-author">by Nandini K</div>
+          <div class="idea-desc">
+            Monthly subscription boxes of handmade bamboo straws and
+            eco-friendly kitchen items, shipped directly from rural artisans.
+          </div>
+        </div>
+        <div class="idea-vote">
+          <button class="vote-btn" onclick="toggleVote(this)">▲</button>
+          <div class="vote-count">8</div>
+        </div>
+      </div>
+
+      <!-- ── IDEA 4 ── -->
+      <div class="idea-card" data-votes="6" data-time="1709456400" data-id="idea-4">
+        <div class="idea-left">
+          <div class="idea-top">
+            <span class="idea-category cat-textiles">🧵 Textiles</span>
+            <span class="idea-time">🔒 Timestamped: 28 Feb 2025, 11:05 AM</span>
+          </div>
+          <div class="idea-title">Upcycled Saree Bag Collection</div>
+          <div class="idea-author">by Rekha D</div>
+          <div class="idea-desc">
+            Turning old worn-out sarees into beautiful tote bags, pouches
+            and clutches — zero waste and unique every time.
+          </div>
+        </div>
+        <div class="idea-vote">
+          <button class="vote-btn" onclick="toggleVote(this)">▲</button>
+          <div class="vote-count">6</div>
+        </div>
+      </div>
+
+      <!-- ── IDEA 5 ── -->
+      <div class="idea-card" data-votes="4" data-time="1709370000" data-id="idea-5">
+        <div class="idea-left">
+          <div class="idea-top">
+            <span class="idea-category cat-education">📚 Education</span>
+            <span class="idea-time">🔒 Timestamped: 27 Feb 2025, 2:30 PM</span>
+          </div>
+          <div class="idea-title">Village Women Skill Teaching App</div>
+          <div class="idea-author">by Anjali M</div>
+          <div class="idea-desc">
+            A simple offline-first mobile app where experienced women in
+            villages can share short video tutorials of their crafts and skills.
+          </div>
+        </div>
+        <div class="idea-vote">
+          <button class="vote-btn" onclick="toggleVote(this)">▲</button>
+          <div class="vote-count">4</div>
+        </div>
+      </div>
+
+    </div><!-- end ideas-list -->
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer>
+    <span>✦ Elevatia</span> — Built for women, by women
+    <br>
+    Hack'her'thon 3.0 &nbsp;|&nbsp; Team Elevatia &nbsp;|&nbsp; Sri Venkateswara College of Engineering
+  </footer>
+
+  <!-- ==================== TOAST ==================== -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+
+    // Tracks which idea IDs this user has liked
+    var likedIdeas = {};
+    var ideaCounter = 6;
+
+    // ── TOGGLE VOTE — like once, click again to unlike ────
+    function toggleVote(btn) {
+      var card    = btn.closest('.idea-card');
+      var ideaId  = card.getAttribute('data-id');
+      var countEl = btn.nextElementSibling;
+      var current = parseInt(countEl.textContent);
+
+      if (likedIdeas[ideaId]) {
+        // Already liked → remove like
+        likedIdeas[ideaId] = false;
+        countEl.textContent = current - 1;
+        card.setAttribute('data-votes', current - 1);
+        btn.style.background   = '';
+        btn.style.borderColor  = '';
+        btn.style.color        = '';
+        btn.style.boxShadow    = '';
+        showToast('Like removed');
+      } else {
+        // Not liked → add like
+        likedIdeas[ideaId] = true;
+        countEl.textContent = current + 1;
+        card.setAttribute('data-votes', current + 1);
+        btn.style.background  = 'rgba(200, 56, 90, 0.25)';
+        btn.style.borderColor = '#C8385A';
+        btn.style.color       = '#FFB6C8';
+        btn.style.boxShadow   = '0 0 10px rgba(200,56,90,0.3)';
+        btn.style.transform   = 'scale(1.4)';
+        setTimeout(function() { btn.style.transform = 'scale(1)'; }, 200);
+        showToast('Liked! 💛 Click ▲ again to remove');
+      }
+    }
+
+    // ── Post a New Idea ───────────────────────────────────
+    function postIdea() {
+      var ideaText = document.getElementById('idea-input').value.trim();
+      var category = document.getElementById('idea-category').value;
+      var author   = document.getElementById('idea-author').value.trim();
+
+      if (!ideaText) { showToast('⚠️ Please write your idea first!'); return; }
+      if (!author)   { showToast('⚠️ Please enter your name!');       return; }
+
+      var now     = new Date();
+      var timeStr = now.toLocaleDateString('en-IN', {
+        day: 'numeric', month: 'short', year: 'numeric'
+      }) + ', ' + now.toLocaleTimeString('en-IN', {
+        hour: '2-digit', minute: '2-digit'
+      });
+
+      var catClass = {
+        'Food':'cat-food','Wellness':'cat-wellness','Eco':'cat-eco',
+        'Textiles':'cat-textiles','Tech':'cat-tech',
+        'Education':'cat-education','General':'cat-general'
+      }[category] || 'cat-general';
+
+      var catEmoji = {
+        'Food':'🍱','Wellness':'🌿','Eco':'🌱','Textiles':'🧵',
+        'Tech':'💻','Education':'📚','General':'✨'
+      }[category] || '✨';
+
+      var newId = 'idea-' + ideaCounter++;
+
+      var newCard = document.createElement('div');
+      newCard.className = 'idea-card new-card';
+      newCard.setAttribute('data-votes', '0');
+      newCard.setAttribute('data-time', Math.floor(now.getTime() / 1000));
+      newCard.setAttribute('data-id', newId);
+      newCard.innerHTML =
+        '<div class="idea-left">' +
+          '<div class="idea-top">' +
+            '<span class="idea-category ' + catClass + '">' + catEmoji + ' ' + category + '</span>' +
+            '<span class="idea-time">🔒 Timestamped: ' + timeStr + '</span>' +
+          '</div>' +
+          '<div class="idea-title">' + ideaText + '</div>' +
+          '<div class="idea-author">by ' + author + '</div>' +
+        '</div>' +
+        '<div class="idea-vote">' +
+          '<button class="vote-btn" onclick="toggleVote(this)">▲</button>' +
+          '<div class="vote-count">0</div>' +
+        '</div>';
+
+      var list = document.getElementById('ideas-list');
+      list.insertBefore(newCard, list.firstChild);
+
+      document.getElementById('idea-input').value    = '';
+      document.getElementById('idea-author').value   = '';
+      document.getElementById('idea-category').value = 'General';
+
+      showToast('🔒 Idea timestamped and protected! ⏰');
+    }
+
+    // ── Sort Ideas ────────────────────────────────────────
+    function sortIdeas() {
+      var sortBy = document.getElementById('sort-select').value;
+      var list   = document.getElementById('ideas-list');
+      var cards  = Array.from(list.querySelectorAll('.idea-card'));
+
+      cards.sort(function(a, b) {
+        if (sortBy === 'votes') {
+          return parseInt(b.getAttribute('data-votes')) -
+                 parseInt(a.getAttribute('data-votes'));
+        } else {
+          return parseInt(b.getAttribute('data-time')) -
+                 parseInt(a.getAttribute('data-time'));
+        }
+      });
+
+      cards.forEach(function(card) { list.appendChild(card); });
+    }
+
+    // ── Toast Notification ────────────────────────────────
+    var toastTimer;
+    function showToast(message) {
+      var toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.style.display = 'block';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() { toast.style.display = 'none'; }, 3000);
+    }
+
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Elevatia – Skill Swap</title>
+
+  <!-- Link to the separate CSS file -->
+  <link rel="stylesheet" href="skillswap.css" />
+
+</head>
+<body>
+
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav>
+    <div class="logo">✦ Elevatia</div>
+    <div class="nav-links">
+      <a href="home.html"                      >🏠 Home</a>
+      <a href="marketplace.html"               >🛍️ Marketplace</a>
+      <a href="skillswap.html"  class="active" >🔄 Skill Swap</a>
+      <a href="ideaboard.html"                 >💡 Idea Board</a>
+      <a href="quiz.html"                      >✅ Quiz</a>
+      <a href="profile.html"                   >👤 My Profile</a>
+    </div>
+  </nav>
+
+
+  <!-- ==================== PAGE HEADER ==================== -->
+  <div class="page-header">
+    <h1> Skill Swap </h1>
+    <p>Exchange what you know for what you need — no money involved!</p>
+  </div>
+
+
+  <!-- ==================== HOW IT WORKS STRIP ==================== -->
+  <div class="how-strip">
+    <div class="how-item">
+      <span class="how-icon">📝</span>
+      <span>Post your skill &amp; what you need</span>
+    </div>
+    <div class="how-arrow">→</div>
+    <div class="how-item">
+      <span class="how-icon">🤝</span>
+      <span>Someone requests your swap</span>
+    </div>
+    <div class="how-arrow">→</div>
+    <div class="how-item">
+      <span class="how-icon">🌟</span>
+      <span>You both grow — for free!</span>
+    </div>
+  </div>
+
+
+  <!-- ==================== TABS ==================== -->
+  <div class="section" style="padding-bottom: 0;">
+    <div class="tab-row">
+      <button class="tab-btn active" id="tab-browse" onclick="switchTab('browse')">
+        🔍 Browse Swaps
+      </button>
+      <button class="tab-btn" id="tab-post" onclick="switchTab('post')">
+        ✏️ Post a Swap
+      </button>
+    </div>
+  </div>
+
+
+  <!-- ==================== BROWSE TAB ==================== -->
+  <div class="section" id="browse-section">
+    <div class="section-title">📋 Open Swap Offers</div>
+
+    <div class="swaps-grid">
+
+      <!-- ── SWAP CARD 1 ── -->
+      <div class="swap-card">
+        <div class="swap-card-top">
+          <div class="swapper-name">Anjali M</div>
+          <span class="status-badge badge-open">Open</span>
+        </div>
+        <div class="swap-location">📍 Pune, MH</div>
+
+        <div class="swap-detail">
+          <div class="swap-label offering">✅ Offering</div>
+          <div class="swap-value">Embroidery Training</div>
+        </div>
+
+        <div class="swap-detail">
+          <div class="swap-label needing">🔸 Needs</div>
+          <div class="swap-value">Photography Help</div>
+        </div>
+
+        <div class="swap-desc">
+          I can teach basic to advanced embroidery. Looking for someone who can take photos of my products professionally.
+        </div>
+
+        <button class="request-btn" onclick="showToast('Swap request sent to Anjali M! 🌟')">
+          Request Swap
+        </button>
+      </div>
+
+
+      <!-- ── SWAP CARD 2 ── -->
+      <div class="swap-card">
+        <div class="swap-card-top">
+          <div class="swapper-name">Rekha D</div>
+          <span class="status-badge badge-open">Open</span>
+        </div>
+        <div class="swap-location">📍 Coimbatore, TN</div>
+
+        <div class="swap-detail">
+          <div class="swap-label offering">✅ Offering</div>
+          <div class="swap-value">Accounting Basics</div>
+        </div>
+
+        <div class="swap-detail">
+          <div class="swap-label needing">🔸 Needs</div>
+          <div class="swap-value">Packaging Design</div>
+        </div>
+
+        <div class="swap-desc">
+          I can help you maintain simple accounts for your small business. Need help designing attractive packaging for my jewellery.
+        </div>
+
+        <button class="request-btn" onclick="showToast('Swap request sent to Rekha D! 🌟')">
+          Request Swap
+        </button>
+      </div>
+
+
+      <!-- ── SWAP CARD 3 (Matched) ── -->
+      <div class="swap-card matched">
+        <div class="swap-card-top">
+          <div class="swapper-name">Fatima B</div>
+          <span class="status-badge badge-matched">Matched ✅</span>
+        </div>
+        <div class="swap-location">📍 Hyderabad, TS</div>
+
+        <div class="swap-detail">
+          <div class="swap-label offering">✅ Offering</div>
+          <div class="swap-value">Social Media Posts</div>
+        </div>
+
+        <div class="swap-detail">
+          <div class="swap-label needing">🔸 Needs</div>
+          <div class="swap-value">Cooking Recipes</div>
+        </div>
+
+        <div class="swap-desc">
+          I can create attractive Instagram and WhatsApp posts for your business. Looking for authentic regional recipes to share.
+        </div>
+
+        <button class="request-btn matched-btn" disabled>
+          Already Matched
+        </button>
+      </div>
+
+
+      <!-- ── SWAP CARD 4 ── -->
+      <div class="swap-card">
+        <div class="swap-card-top">
+          <div class="swapper-name">Sunita K</div>
+          <span class="status-badge badge-open">Open</span>
+        </div>
+        <div class="swap-location">📍 Jaipur, RJ</div>
+
+        <div class="swap-detail">
+          <div class="swap-label offering">✅ Offering</div>
+          <div class="swap-value">Traditional Sweet Recipes</div>
+        </div>
+
+        <div class="swap-detail">
+          <div class="swap-label needing">🔸 Needs</div>
+          <div class="swap-value">WhatsApp Marketing Help</div>
+        </div>
+
+        <div class="swap-desc">
+          I will share authentic Rajasthani sweet recipes with you. Need help setting up WhatsApp Business for my sweets shop.
+        </div>
+
+        <button class="request-btn" onclick="showToast('Swap request sent to Sunita K! 🌟')">
+          Request Swap
+        </button>
+      </div>
+
+
+      <!-- ── SWAP CARD 5 ── -->
+      <div class="swap-card">
+        <div class="swap-card-top">
+          <div class="swapper-name">Kavitha R</div>
+          <span class="status-badge badge-open">Open</span>
+        </div>
+        <div class="swap-location">📍 Mysore, KA</div>
+
+        <div class="swap-detail">
+          <div class="swap-label offering">✅ Offering</div>
+          <div class="swap-value">Pottery &amp; Clay Work</div>
+        </div>
+
+        <div class="swap-detail">
+          <div class="swap-label needing">🔸 Needs</div>
+          <div class="swap-value">Basic Computer Skills</div>
+        </div>
+
+        <div class="swap-desc">
+          I can teach hand pottery and clay art. Looking for someone to teach me how to use a computer and manage files.
+        </div>
+
+        <button class="request-btn" onclick="showToast('Swap request sent to Kavitha R! 🌟')">
+          Request Swap
+        </button>
+      </div>
+
+
+      <!-- ── SWAP CARD 6 ── -->
+      <div class="swap-card">
+        <div class="swap-card-top">
+          <div class="swapper-name">Meena D</div>
+          <span class="status-badge badge-open">Open</span>
+        </div>
+        <div class="swap-location">📍 Madurai, TN</div>
+
+        <div class="swap-detail">
+          <div class="swap-label offering">✅ Offering</div>
+          <div class="swap-value">Saree Draping Styles</div>
+        </div>
+
+        <div class="swap-detail">
+          <div class="swap-label needing">🔸 Needs</div>
+          <div class="swap-value">Product Photography</div>
+        </div>
+
+        <div class="swap-desc">
+          I know 10+ saree draping styles and can teach them. Need someone to photograph my textile products nicely.
+        </div>
+
+        <button class="request-btn" onclick="showToast('Swap request sent to Meena D! 🌟')">
+          Request Swap
+        </button>
+      </div>
+
+
+    </div><!-- end swaps-grid -->
+  </div>
+
+
+  <!-- ==================== POST A SWAP TAB ==================== -->
+  <div class="section" id="post-section" style="display: none;">
+    <div class="section-title">✏️ Post Your Skill Swap</div>
+
+    <div class="post-card">
+
+      <p class="post-subtitle">
+        Tell the community what you can offer and what you need in return.
+        It's completely free — no money involved! 💛
+      </p>
+
+      <!-- Your Name -->
+      <div class="form-group">
+        <label for="post-name">Your Name</label>
+        <input type="text" id="post-name" placeholder="e.g. Priya S" />
+      </div>
+
+      <!-- City -->
+      <div class="form-group">
+        <label for="post-city">Your City</label>
+        <input type="text" id="post-city" placeholder="e.g. Chennai, Tamil Nadu" />
+      </div>
+
+      <!-- What you offer -->
+      <div class="form-group">
+        <label for="post-offering">✅ What Can You Offer?</label>
+        <input type="text" id="post-offering" placeholder="e.g. Embroidery training, Recipe sharing, Accounting..." />
+      </div>
+
+      <!-- What you need -->
+      <div class="form-group">
+        <label for="post-needs">🔸 What Do You Need?</label>
+        <input type="text" id="post-needs" placeholder="e.g. Photography, Social media help, Packaging design..." />
+      </div>
+
+      <!-- Description -->
+      <div class="form-group">
+        <label for="post-desc">Brief Description</label>
+        <textarea id="post-desc" placeholder="Describe your offer in a few lines so others understand clearly..."></textarea>
+      </div>
+
+      <!-- Submit button -->
+      <button class="post-btn" onclick="postSwap()">
+        🚀 Post My Swap (₹0)
+      </button>
+
+    </div>
+
+
+    <!-- ── Posted swap preview (shown after posting) ── -->
+    <div class="post-success" id="post-success" style="display: none;">
+      <div class="success-icon">🎉</div>
+      <h3>Your Swap is Live!</h3>
+      <p>Women in your area can now see your swap offer and request it.</p>
+      <button class="back-btn" onclick="switchTab('browse')">
+        View All Swaps →
+      </button>
+    </div>
+
+  </div>
+
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer>
+    <span>✦ Elevatia</span> — Built for women, by women
+    <br>
+    Hack'her'thon 3.0 &nbsp;|&nbsp; Team Elevatia &nbsp;|&nbsp; Sri Venkateswara College of Engineering
+  </footer>
+
+
+  <!-- ==================== TOAST ==================== -->
+  <div class="toast" id="toast"></div>
+
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+
+    // ── Switch between Browse and Post tabs ──────────────
+    function switchTab(tab) {
+
+      // Show/hide sections
+      document.getElementById('browse-section').style.display =
+        tab === 'browse' ? 'block' : 'none';
+      document.getElementById('post-section').style.display =
+        tab === 'post' ? 'block' : 'none';
+
+      // Update tab button styles
+      document.getElementById('tab-browse').classList.toggle('active', tab === 'browse');
+      document.getElementById('tab-post').classList.toggle('active', tab === 'post');
+    }
+
+
+    // ── Post a new Swap ───────────────────────────────────
+    function postSwap() {
+      var name     = document.getElementById('post-name').value.trim();
+      var city     = document.getElementById('post-city').value.trim();
+      var offering = document.getElementById('post-offering').value.trim();
+      var needs    = document.getElementById('post-needs').value.trim();
+
+      // Validate required fields
+      if (!name) {
+        showToast('⚠️ Please enter your name!');
+        return;
+      }
+      if (!offering) {
+        showToast('⚠️ Please enter what you can offer!');
+        return;
+      }
+      if (!needs) {
+        showToast('⚠️ Please enter what you need!');
+        return;
+      }
+
+      // Hide the form and show success message
+      document.querySelector('.post-card').style.display   = 'none';
+      document.getElementById('post-success').style.display = 'block';
+
+      showToast('✅ Swap posted! Women nearby will see it 🎉');
+    }
+
+
+    // ── Toast Notification ────────────────────────────────
+    var toastTimer;
+    function showToast(message) {
+      var toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.style.display = 'block';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() {
+        toast.style.display = 'none';
+      }, 3000);
+    }
+
+  </script>
+
+
+</body>
+</html>

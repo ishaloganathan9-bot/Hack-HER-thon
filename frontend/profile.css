@@ -1,0 +1,540 @@
+/* ================================================
+   ELEVATIA — MY PROFILE PAGE STYLES
+   File: profile.css
+   Link this in profile.html using:
+   <link rel="stylesheet" href="profile.css">
+================================================ */
+
+
+/* ===== 1. RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+/* ===== 2. BODY ===== */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #2D0A1F;
+  color: #FFF0F5;
+}
+
+
+/* ===== 3. NAVBAR ===== */
+nav {
+  background-color: #2D0A1F;
+  border-bottom: 2px solid #FFB6C8;
+  padding: 0 30px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 900;
+  background: linear-gradient(90deg, #FFB6C8, #C8385A);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 1px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #FFF0F5;
+  border: 1px solid rgba(255, 182, 200, 0.35);
+  border-radius: 20px;
+  padding: 7px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  background: linear-gradient(135deg, #C8385A, #FFB6C8);
+  color: #2D0A1F;
+  border-color: transparent;
+}
+
+
+/* ===== 4. PAGE HEADER ===== */
+.page-header {
+  background: linear-gradient(135deg, #2D0A1F 0%, #5C1A35 50%, #2D0A1F 100%);
+  text-align: center;
+  padding: 50px 24px 40px;
+  border-bottom: 1px solid rgba(255, 182, 200, 0.2);
+}
+
+.page-header h1 {
+  font-size: 34px;
+  font-weight: 900;
+  background: linear-gradient(135deg, #ffffff, #FFB6C8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 10px;
+}
+
+.page-header p {
+  font-size: 15px;
+  color: rgba(255, 240, 245, 0.6);
+}
+
+
+/* ===== 5. SECTION WRAPPER ===== */
+.section {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 36px 24px;
+}
+
+.section-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #FFB6C8;
+  margin-bottom: 20px;
+}
+
+
+/* ===== 6. SETUP FORM CARD ===== */
+.form-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 182, 200, 0.2);
+  border-radius: 20px;
+  padding: 32px 28px;
+}
+
+.form-card h2 {
+  font-size: 20px;
+  font-weight: 800;
+  color: #FFF0F5;
+  margin-bottom: 6px;
+}
+
+.form-card .form-subtitle {
+  font-size: 13px;
+  color: rgba(255, 240, 245, 0.5);
+  margin-bottom: 28px;
+}
+
+/* Step progress dots at top of form */
+.form-steps {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.form-step-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.form-step-dot.done {
+  background: #E8789A;
+}
+
+.form-step-dot.active {
+  background: #FFB6C8;
+  width: 28px;
+  border-radius: 5px;
+}
+
+.form-step-line {
+  flex: 1;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+
+/* ===== 7. FORM INPUTS ===== */
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #FFB6C8;
+  margin-bottom: 7px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 182, 200, 0.25);
+  border-radius: 12px;
+  padding: 12px 16px;
+  color: #FFF0F5;
+  font-size: 14px;
+  font-family: 'Segoe UI', sans-serif;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: rgba(255, 182, 200, 0.7);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: rgba(255, 240, 245, 0.3);
+}
+
+.form-group select option {
+  background: #2D0A1F;
+  color: #FFF0F5;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+/* Two inputs side by side */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+
+/* ===== 8. GO LIVE BUTTON ===== */
+.btn-golive {
+  width: 100%;
+  background: linear-gradient(135deg, #C8385A, #FFB6C8);
+  border: none;
+  border-radius: 14px;
+  padding: 16px;
+  font-size: 16px;
+  font-weight: 800;
+  color: #2D0A1F;
+  cursor: pointer;
+  margin-top: 8px;
+  box-shadow: 0 8px 28px rgba(200, 56, 90, 0.4);
+  transition: all 0.25s;
+  letter-spacing: 0.5px;
+}
+
+.btn-golive:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(200, 56, 90, 0.55);
+}
+
+
+/* ===== 9. LIVE PROFILE VIEW (shown after setup) ===== */
+.profile-live {
+  display: none; /* hidden by default, shown after form submit */
+}
+
+/* Profile top card with avatar */
+.profile-top-card {
+  background: linear-gradient(135deg, rgba(45,16,96,0.8), rgba(26,10,46,0.9));
+  border: 1px solid rgba(255, 182, 200, 0.25);
+  border-radius: 20px;
+  padding: 28px;
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 16px;
+}
+
+/* Big circle avatar with initials */
+.profile-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #C8385A, #FFB6C8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  font-weight: 900;
+  color: #2D0A1F;
+  flex-shrink: 0;
+}
+
+.profile-info h2 {
+  font-size: 22px;
+  font-weight: 900;
+  color: #FFF0F5;
+  margin-bottom: 4px;
+}
+
+.profile-meta {
+  font-size: 13px;
+  color: rgba(255, 240, 245, 0.55);
+  margin-bottom: 12px;
+}
+
+/* Badge row */
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 12px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.badge-gold {
+  background: rgba(255, 182, 200, 0.15);
+  border: 1px solid rgba(255, 182, 200, 0.4);
+  color: #FFB6C8;
+}
+
+.badge-teal {
+  background: rgba(232, 120, 154, 0.15);
+  border: 1px solid rgba(232, 120, 154, 0.4);
+  color: #E8789A;
+}
+
+.badge-green {
+  background: rgba(50, 205, 100, 0.15);
+  border: 1px solid rgba(50, 205, 100, 0.4);
+  color: #FF85A1;
+}
+
+.badge-orange {
+  background: rgba(200, 56, 90, 0.15);
+  border: 1px solid rgba(200, 56, 90, 0.4);
+  color: #C8385A;
+}
+
+
+/* ===== 10. PRODUCTS SECTION ===== */
+.products-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 182, 200, 0.15);
+  border-radius: 18px;
+  padding: 24px;
+  margin-bottom: 16px;
+}
+
+.products-card h3 {
+  font-size: 16px;
+  font-weight: 800;
+  color: #FFB6C8;
+  margin-bottom: 16px;
+}
+
+.product-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 14px;
+}
+
+.product-item:last-child {
+  border-bottom: none;
+}
+
+.product-name {
+  color: #FFF0F5;
+}
+
+.product-price {
+  color: #FFB6C8;
+  font-weight: 700;
+}
+
+.add-product-btn {
+  width: 100%;
+  background: transparent;
+  border: 1px dashed rgba(255, 182, 200, 0.4);
+  border-radius: 10px;
+  padding: 10px;
+  color: rgba(255, 182, 200, 0.7);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 14px;
+  transition: all 0.2s;
+}
+
+.add-product-btn:hover {
+  border-color: #FFB6C8;
+  color: #FFB6C8;
+  background: rgba(255, 182, 200, 0.05);
+}
+
+
+/* ===== 11. BUSINESS SUMMARY CARD ===== */
+.summary-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(232, 120, 154, 0.25);
+  border-radius: 18px;
+  padding: 24px;
+  margin-bottom: 16px;
+}
+
+.summary-card h3 {
+  font-size: 16px;
+  font-weight: 800;
+  color: #E8789A;
+  margin-bottom: 18px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 13px;
+}
+
+.summary-row:last-of-type {
+  border-bottom: none;
+}
+
+.summary-label {
+  color: rgba(255, 240, 245, 0.5);
+}
+
+.summary-value {
+  color: #FFF0F5;
+  font-weight: 600;
+}
+
+.summary-value.gold {
+  color: #FFB6C8;
+}
+
+.btn-download {
+  width: 100%;
+  background: linear-gradient(135deg, #E8789A, #B5546A);
+  border: none;
+  border-radius: 12px;
+  padding: 13px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  margin-top: 18px;
+  transition: all 0.2s;
+}
+
+.btn-download:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(232, 120, 154, 0.35);
+}
+
+
+/* ===== 12. STATS ROW ===== */
+.mini-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.mini-stat {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 182, 200, 0.12);
+  border-radius: 14px;
+  padding: 18px 12px;
+  text-align: center;
+}
+
+.mini-stat-value {
+  font-size: 24px;
+  font-weight: 900;
+  color: #FFB6C8;
+  margin-bottom: 4px;
+}
+
+.mini-stat-label {
+  font-size: 11px;
+  color: rgba(255, 240, 245, 0.5);
+}
+
+
+/* ===== 13. TOAST NOTIFICATION ===== */
+.toast {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  background: #E8789A;
+  color: #2D0A1F;
+  border-radius: 14px;
+  padding: 14px 22px;
+  font-weight: 700;
+  font-size: 14px;
+  z-index: 9999;
+  box-shadow: 0 8px 28px rgba(232, 120, 154, 0.45);
+  display: none;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+
+/* ===== 14. DIVIDER ===== */
+.divider {
+  border: none;
+  border-top: 1px solid rgba(255, 182, 200, 0.1);
+  margin: 0;
+}
+
+
+/* ===== 15. FOOTER ===== */
+footer {
+  text-align: center;
+  padding: 30px 24px;
+  font-size: 13px;
+  color: rgba(255, 240, 245, 0.3);
+  border-top: 1px solid rgba(255, 182, 200, 0.1);
+  margin-top: 10px;
+  line-height: 1.8;
+}
+
+footer span {
+  color: #FFB6C8;
+}
+
+
+/* ===== 16. MOBILE RESPONSIVE ===== */
+@media (max-width: 600px) {
+  nav               { height: auto; padding: 12px 16px; flex-wrap: wrap; gap: 10px; }
+  .nav-links        { justify-content: center; }
+  .section          { padding: 24px 16px; }
+  .profile-top-card { flex-direction: column; align-items: center; text-align: center; }
+  .form-row         { grid-template-columns: 1fr; }
+  .mini-stats       { grid-template-columns: repeat(3, 1fr); }
+  .page-header h1   { font-size: 26px; }
+}

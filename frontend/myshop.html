@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Elevatia – My Shop</title>
+  <link rel="stylesheet" href="marketplace.css" />
+  <style>
+
+    /* ── PAGE HEADER ── */
+    .myshop-header {
+      background: linear-gradient(135deg, #2D0A1F 0%, #5C1A35 60%, #2D0A1F 100%);
+      padding: 48px 40px 36px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255,182,200,0.15);
+      position: relative;
+      overflow: hidden;
+    }
+    .myshop-header::before {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(255,182,200,0.07), transparent);
+      top: -150px; left: -100px; border-radius: 50%;
+    }
+    .myshop-header::after {
+      content: '';
+      position: absolute;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(200,56,90,0.07), transparent);
+      bottom: -100px; right: -80px; border-radius: 50%;
+    }
+    .myshop-header h1 {
+      font-size: 32px;
+      font-weight: 900;
+      color: #FFF0F5;
+      margin-bottom: 8px;
+      position: relative; z-index: 1;
+    }
+    .myshop-header h1 span {
+      background: linear-gradient(90deg, #FFB6C8, #C8385A);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .myshop-header p {
+      font-size: 14px;
+      color: rgba(255,240,245,0.55);
+      position: relative; z-index: 1;
+    }
+
+    /* ── STEPS BAR ── */
+    .steps-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0;
+      padding: 28px 40px 0;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+      position: relative;
+    }
+    .step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 16px;
+      left: 60%;
+      width: 80%;
+      height: 2px;
+      background: rgba(255,182,200,0.20);
+    }
+    .step.done:not(:last-child)::after {
+      background: rgba(200,56,90,0.5);
+    }
+    .step-circle {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 800;
+      border: 2px solid rgba(255,182,200,0.25);
+      color: rgba(255,240,245,0.4);
+      background: rgba(255,255,255,0.04);
+      transition: all 0.3s;
+    }
+    .step.active .step-circle {
+      border-color: #C8385A;
+      background: linear-gradient(135deg, #C8385A, #FFB6C8);
+      color: #2D0A1F;
+      box-shadow: 0 0 16px rgba(200,56,90,0.4);
+    }
+    .step.done .step-circle {
+      border-color: rgba(200,56,90,0.5);
+      background: rgba(200,56,90,0.15);
+      color: #FFB6C8;
+    }
+    .step-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: rgba(255,240,245,0.35);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      text-align: center;
+    }
+    .step.active .step-label { color: #FFB6C8; }
+    .step.done  .step-label  { color: rgba(255,182,200,0.6); }
+
+    /* ── FORM CARD ── */
+    .form-wrap {
+      max-width: 680px;
+      margin: 32px auto 60px;
+      padding: 0 24px;
+    }
+
+    .form-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,182,200,0.15);
+      border-radius: 20px;
+      padding: 36px 40px;
+    }
+
+    .form-section-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #FFB6C8;
+      margin-bottom: 22px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255,182,200,0.10);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ── INPUTS ── */
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #FFB6C8;
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .form-group input[type="text"],
+    .form-group input[type="number"],
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,182,200,0.22);
+      border-radius: 12px;
+      padding: 13px 16px;
+      color: #FFF0F5;
+      font-size: 14px;
+      font-family: 'Segoe UI', sans-serif;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+      resize: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: rgba(255,182,200,0.65);
+      background: rgba(255,255,255,0.09);
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: rgba(255,240,245,0.28);
+    }
+    .form-group select option {
+      background: #3d1228;
+      color: #FFF0F5;
+    }
+
+    /* Chrome autofill fix */
+    .form-group input:-webkit-autofill {
+      -webkit-box-shadow: 0 0 0px 1000px #3d1228 inset;
+      -webkit-text-fill-color: #FFF0F5;
+    }
+
+    /* ── TWO COLUMN ROW ── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    /* ── PRICE ROW with ₹ prefix ── */
+    .price-wrap {
+      position: relative;
+    }
+    .price-wrap .rupee {
+      position: absolute;
+      left: 14px; top: 50%;
+      transform: translateY(-50%);
+      color: rgba(255,182,200,0.6);
+      font-size: 15px; font-weight: 700;
+      pointer-events: none;
+    }
+    .price-wrap input {
+      padding-left: 30px !important;
+    }
+
+    /* ── PHOTO UPLOAD ── */
+    .upload-area {
+      border: 2px dashed rgba(255,182,200,0.25);
+      border-radius: 14px;
+      padding: 32px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      position: relative;
+      background: rgba(255,255,255,0.03);
+    }
+    .upload-area:hover {
+      border-color: rgba(255,182,200,0.55);
+      background: rgba(255,182,200,0.04);
+    }
+    .upload-area input[type="file"] {
+      position: absolute;
+      inset: 0; width: 100%; height: 100%;
+      opacity: 0; cursor: pointer;
+    }
+    .upload-icon { font-size: 36px; margin-bottom: 10px; }
+    .upload-text {
+      font-size: 14px; font-weight: 600;
+      color: rgba(255,240,245,0.6);
+      margin-bottom: 4px;
+    }
+    .upload-sub {
+      font-size: 11px;
+      color: rgba(255,240,245,0.3);
+    }
+    .upload-preview {
+      display: none;
+      width: 100%; max-height: 220px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-top: 14px;
+    }
+    .upload-filename {
+      font-size: 12px;
+      color: #FFB6C8;
+      margin-top: 8px;
+      font-weight: 600;
+      display: none;
+    }
+
+    /* ── CHARACTER COUNT ── */
+    .char-count {
+      text-align: right;
+      font-size: 11px;
+      color: rgba(255,240,245,0.3);
+      margin-top: 5px;
+    }
+
+    /* ── DIVIDER ── */
+    .section-divider {
+      border: none;
+      border-top: 1px solid rgba(255,182,200,0.08);
+      margin: 28px 0;
+    }
+
+    /* ── PREVIEW CARD ── */
+    .preview-section {
+      margin-top: 10px;
+    }
+    .preview-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: rgba(255,240,245,0.35);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+    }
+    .preview-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,182,200,0.18);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .preview-img-box {
+      width: 80px; height: 80px;
+      border-radius: 12px;
+      background: rgba(255,182,200,0.08);
+      border: 1px dashed rgba(255,182,200,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .preview-img-box img {
+      width: 100%; height: 100%; object-fit: cover;
+      border-radius: 12px;
+      display: none;
+    }
+    .preview-details { flex: 1; }
+    .preview-biz-name {
+      font-size: 15px; font-weight: 800; color: #FFF0F5;
+      margin-bottom: 3px;
+    }
+    .preview-seller-name {
+      font-size: 12px; color: rgba(255,240,245,0.45);
+      margin-bottom: 8px;
+    }
+    .preview-desc {
+      font-size: 12px; color: rgba(255,240,245,0.55);
+      line-height: 1.6; margin-bottom: 10px;
+    }
+    .preview-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+    .preview-tag {
+      font-size: 10px; font-weight: 700;
+      padding: 3px 10px; border-radius: 20px;
+    }
+    .tag-cat  { background: rgba(200,56,90,0.15); color: #FFB6C8; border: 1px solid rgba(255,182,200,0.2); }
+    .tag-price{ background: rgba(255,182,200,0.10); color: #ffd0df; border: 1px solid rgba(255,182,200,0.2); }
+
+    /* ── GO LIVE BUTTON ── */
+    .golive-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #C8385A, #FFB6C8);
+      border: none;
+      border-radius: 14px;
+      padding: 16px;
+      font-size: 17px;
+      font-weight: 900;
+      color: #2D0A1F;
+      cursor: pointer;
+      box-shadow: 0 8px 28px rgba(200,56,90,0.45);
+      transition: all 0.25s;
+      font-family: 'Segoe UI', sans-serif;
+      margin-top: 8px;
+      letter-spacing: 0.3px;
+    }
+    .golive-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 36px rgba(200,56,90,0.60);
+    }
+    .golive-btn:active {
+      transform: translateY(0);
+    }
+
+    /* ── SUCCESS SCREEN ── */
+    .success-screen {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    .success-screen .big-icon { font-size: 64px; margin-bottom: 16px; }
+    .success-screen h2 {
+      font-size: 26px; font-weight: 900; color: #FFB6C8;
+      margin-bottom: 10px;
+    }
+    .success-screen p {
+      font-size: 14px; color: rgba(255,240,245,0.55);
+      line-height: 1.7; margin-bottom: 28px;
+    }
+    .success-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid rgba(255,182,200,0.35);
+      border-radius: 12px; padding: 12px 24px;
+      font-size: 14px; font-weight: 700; color: #FFB6C8;
+      cursor: pointer; text-decoration: none;
+      font-family: 'Segoe UI', sans-serif;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover {
+      background: rgba(255,182,200,0.08);
+      border-color: rgba(255,182,200,0.6);
+    }
+    .btn-solid {
+      background: linear-gradient(135deg, #C8385A, #FFB6C8);
+      border: none; border-radius: 12px; padding: 12px 24px;
+      font-size: 14px; font-weight: 800; color: #2D0A1F;
+      cursor: pointer; text-decoration: none;
+      font-family: 'Segoe UI', sans-serif;
+      box-shadow: 0 6px 20px rgba(200,56,90,0.35);
+      transition: all 0.2s;
+    }
+    .btn-solid:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(200,56,90,0.50); }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed; bottom: 28px; right: 28px;
+      background: #E8789A; color: #2D0A1F;
+      border-radius: 14px; padding: 14px 22px;
+      font-weight: 700; font-size: 14px;
+      z-index: 9999;
+      box-shadow: 0 8px 28px rgba(232,120,154,0.45);
+      display: none;
+      animation: slideUp 0.3s ease;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to   { transform: translateY(0); opacity: 1; }
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center; padding: 16px 24px;
+      font-size: 12px; color: rgba(255,240,245,0.25);
+      border-top: 1px solid rgba(255,182,200,0.1);
+    }
+    footer span { color: #FFB6C8; }
+
+    /* ── MOBILE ── */
+    @media (max-width: 600px) {
+      .form-card { padding: 24px 20px; }
+      .two-col { grid-template-columns: 1fr; }
+      .myshop-header h1 { font-size: 24px; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav>
+    <div class="logo">✦ Elevatia</div>
+    <div class="nav-links">
+      <a href="home.html">🏠 Home</a>
+      <a href="marketplace.html">🛍️ Marketplace</a>
+      <a href="skillswap.html">🔄 Skill Swap</a>
+      <a href="ideaboard.html">💡 Idea Board</a>
+      <a href="quiz.html">✅ Quiz</a>
+      <a href="myshop.html" class="active">🏪 My Shop</a>
+      <a href="profile.html">👤 My Profile</a>
+    </div>
+  </nav>
+
+  <!-- ==================== PAGE HEADER ==================== -->
+  <div class="myshop-header">
+    <h1>🏪 Set Up <span>My Shop</span></h1>
+    <p>Fill in your details and go live in under 3 minutes — completely free</p>
+  </div>
+
+  <!-- ==================== STEPS BAR ==================== -->
+  <div class="steps-bar">
+    <div class="step active" id="step1">
+      <div class="step-circle">1</div>
+      <div class="step-label">Your Info</div>
+    </div>
+    <div class="step" id="step2">
+      <div class="step-circle">2</div>
+      <div class="step-label">Product</div>
+    </div>
+    <div class="step" id="step3">
+      <div class="step-circle">3</div>
+      <div class="step-label">Go Live</div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN FORM ==================== -->
+  <div class="form-wrap">
+    <div class="form-card" id="main-form">
+
+      <!-- SECTION 1: Your Info -->
+      <div class="form-section-title">👤 Your Information</div>
+
+      <div class="two-col">
+        <div class="form-group">
+          <label for="full-name">Full Name *</label>
+          <input
+            type="text"
+            id="full-name"
+            placeholder="e.g. Meena Devi"
+            oninput="updatePreview()"
+          />
+        </div>
+        <div class="form-group">
+          <label for="business-name">Business Name *</label>
+          <input
+            type="text"
+            id="business-name"
+            placeholder="e.g. Meena's Handloom"
+            oninput="updatePreview()"
+          />
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="form-group">
+          <label for="city">City *</label>
+          <input
+            type="text"
+            id="city"
+            placeholder="e.g. Madurai, Tamil Nadu"
+            oninput="updatePreview()"
+          />
+        </div>
+        <div class="form-group">
+          <label for="whatsapp">WhatsApp Number</label>
+          <input
+            type="text"
+            id="whatsapp"
+            placeholder="e.g. 9876543210"
+            maxlength="10"
+          />
+        </div>
+      </div>
+
+      <hr class="section-divider" />
+
+      <!-- SECTION 2: Product Details -->
+      <div class="form-section-title">🛍️ Product Details</div>
+
+      <div class="two-col">
+        <div class="form-group">
+          <label for="category">Category *</label>
+          <select id="category" onchange="updatePreview()">
+            <option value="" disabled selected>— Select a category —</option>
+            <option value="Textiles">🧵 Textiles</option>
+            <option value="Food">🍱 Food</option>
+            <option value="Handicrafts">🏺 Handicrafts</option>
+            <option value="Beauty">🌿 Beauty</option>
+            <option value="Jewellery">💍 Jewellery</option>
+            <option value="Home Decor">🏡 Home Decor</option>
+            <option value="Other">📦 Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="product-name">Product Name *</label>
+          <input
+            type="text"
+            id="product-name"
+            placeholder="e.g. Silk Dupatta"
+            oninput="updatePreview()"
+          />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="price">Price (₹) *</label>
+        <div class="price-wrap">
+          <span class="rupee">₹</span>
+          <input
+            type="number"
+            id="price"
+            placeholder="e.g. 450"
+            min="1"
+            oninput="updatePreview()"
+          />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="description">Product Description *</label>
+        <textarea
+          id="description"
+          rows="4"
+          maxlength="200"
+          placeholder="Describe your product — material, size, what makes it special..."
+          oninput="updateCharCount(); updatePreview();"
+        ></textarea>
+        <div class="char-count"><span id="char-num">0</span> / 200</div>
+      </div>
+
+      <hr class="section-divider" />
+
+      <!-- SECTION 3: Photo Upload -->
+      <div class="form-section-title">📸 Product Photo</div>
+
+      <div class="form-group">
+        <div class="upload-area" id="upload-area">
+          <input
+            type="file"
+            id="photo-input"
+            accept="image/*"
+            onchange="handlePhotoUpload(event)"
+          />
+          <div class="upload-icon">📷</div>
+          <div class="upload-text">Click to upload your product photo</div>
+          <div class="upload-sub">JPG, PNG or WEBP — max 5 MB</div>
+          <img class="upload-preview" id="upload-preview" alt="Product preview" />
+          <div class="upload-filename" id="upload-filename"></div>
+        </div>
+      </div>
+
+      <hr class="section-divider" />
+
+      <!-- LIVE PREVIEW -->
+      <div class="preview-section">
+        <div class="preview-label">👁 Live Preview — how your shop card will look</div>
+        <div class="preview-card">
+          <div class="preview-img-box" id="preview-img-box">
+            <img id="preview-img" alt="" />
+            <span id="preview-img-placeholder">🛍️</span>
+          </div>
+          <div class="preview-details">
+            <div class="preview-biz-name" id="preview-biz-name">Your Business Name</div>
+            <div class="preview-seller-name" id="preview-seller-name">👤 Your Name · 📍 Your City</div>
+            <div class="preview-desc" id="preview-desc">Your product description will appear here...</div>
+            <div class="preview-tags">
+              <span class="preview-tag tag-cat"  id="preview-cat">📦 Category</span>
+              <span class="preview-tag tag-price" id="preview-price">₹ Price</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <br />
+
+      <!-- GO LIVE BUTTON -->
+      <button class="golive-btn" onclick="handleGoLive()">
+        🚀 Go Live — Launch My Shop!
+      </button>
+
+    </div><!-- end form-card -->
+
+    <!-- ==================== SUCCESS SCREEN ==================== -->
+    <div class="form-card success-screen" id="success-screen">
+      <div class="big-icon">🎉</div>
+      <h2 id="success-heading">You're Live!</h2>
+      <p id="success-msg">
+        Your shop is now visible on the Elevatia Marketplace.<br>
+        Customers can find and connect with you right now!
+      </p>
+      <div class="success-actions">
+        <a href="marketplace.html" class="btn-solid">🛍️ View Marketplace</a>
+        <a href="myshop.html"      class="btn-outline">➕ Add Another Product</a>
+        <a href="profile.html"     class="btn-outline">👤 My Profile</a>
+      </div>
+    </div>
+
+  </div><!-- end form-wrap -->
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer>
+    <span>✦ Elevatia</span> — Built for women, by women
+    <br>
+    Hack'her'thon 3.0 &nbsp;|&nbsp; Team Elevatia &nbsp;|&nbsp; Sri Venkateswara College of Engineering
+  </footer>
+
+  <!-- ==================== TOAST ==================== -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+
+    // ── Character count for description ──────────────────
+    function updateCharCount() {
+      var len = document.getElementById('description').value.length;
+      document.getElementById('char-num').textContent = len;
+    }
+
+    // ── Live preview updater ──────────────────────────────
+    function updatePreview() {
+      var biz   = document.getElementById('business-name').value || 'Your Business Name';
+      var name  = document.getElementById('full-name').value     || 'Your Name';
+      var city  = document.getElementById('city').value          || 'Your City';
+      var desc  = document.getElementById('description').value   || 'Your product description will appear here...';
+      var cat   = document.getElementById('category').value      || 'Category';
+      var price = document.getElementById('price').value         || 'Price';
+      var pname = document.getElementById('product-name').value;
+
+      document.getElementById('preview-biz-name').textContent    = biz;
+      document.getElementById('preview-seller-name').textContent = '👤 ' + name + ' · 📍 ' + city;
+      document.getElementById('preview-desc').textContent        = pname ? pname + ' — ' + desc : desc;
+      document.getElementById('preview-cat').textContent         = '📦 ' + cat;
+      document.getElementById('preview-price').textContent       = price ? '₹ ' + price : '₹ Price';
+
+      // Update steps
+      var s1done = document.getElementById('full-name').value && document.getElementById('business-name').value;
+      var s2done = document.getElementById('category').value  && document.getElementById('price').value;
+      if (s1done) { markStep('step1', 'done'); markStep('step2', 'active'); }
+      if (s2done) { markStep('step2', 'done'); markStep('step3', 'active'); }
+    }
+
+    function markStep(id, state) {
+      var el = document.getElementById(id);
+      el.classList.remove('active', 'done');
+      el.classList.add(state);
+    }
+
+    // ── Photo upload handler ──────────────────────────────
+    function handlePhotoUpload(event) {
+      var file = event.target.files[0];
+      if (!file) return;
+
+      if (file.size > 5 * 1024 * 1024) {
+        showToast('⚠️ Photo must be under 5 MB!');
+        return;
+      }
+
+      var reader = new FileReader();
+      reader.onload = function(e) {
+        // Show preview inside upload area
+        var prev = document.getElementById('upload-preview');
+        prev.src = e.target.result;
+        prev.style.display = 'block';
+
+        // Show filename
+        var fn = document.getElementById('upload-filename');
+        fn.textContent = '✅ ' + file.name;
+        fn.style.display = 'block';
+
+        // Update shop card preview image
+        var cardImg  = document.getElementById('preview-img');
+        var cardPlch = document.getElementById('preview-img-placeholder');
+        cardImg.src = e.target.result;
+        cardImg.style.display  = 'block';
+        cardPlch.style.display = 'none';
+
+        showToast('Photo uploaded! 📸');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // ── Validation & Go Live ──────────────────────────────
+    function handleGoLive() {
+      var fullName  = document.getElementById('full-name').value.trim();
+      var bizName   = document.getElementById('business-name').value.trim();
+      var city      = document.getElementById('city').value.trim();
+      var category  = document.getElementById('category').value;
+      var productNm = document.getElementById('product-name').value.trim();
+      var price     = document.getElementById('price').value.trim();
+      var desc      = document.getElementById('description').value.trim();
+
+      if (!fullName)  { showToast('⚠️ Please enter your full name!');     return; }
+      if (!bizName)   { showToast('⚠️ Please enter your business name!'); return; }
+      if (!city)      { showToast('⚠️ Please enter your city!');          return; }
+      if (!category)  { showToast('⚠️ Please select a category!');        return; }
+      if (!productNm) { showToast('⚠️ Please enter your product name!');  return; }
+      if (!price || price <= 0) { showToast('⚠️ Please enter a valid price!'); return; }
+      if (!desc)      { showToast('⚠️ Please add a product description!'); return; }
+
+      // Mark all steps done
+      markStep('step1', 'done');
+      markStep('step2', 'done');
+      markStep('step3', 'active');
+
+      // Show success
+      document.getElementById('main-form').style.display    = 'none';
+      var ss = document.getElementById('success-screen');
+      ss.style.display = 'block';
+      document.getElementById('success-heading').textContent =
+        bizName + ' is Live! 🎉';
+      document.getElementById('success-msg').innerHTML =
+        'Your shop <strong>' + bizName + '</strong> by ' + fullName +
+        ' is now visible on the Elevatia Marketplace.<br>Customers in ' +
+        city + ' and beyond can find you right now!';
+    }
+
+    // ── Toast ─────────────────────────────────────────────
+    var toastTimer;
+    function showToast(msg) {
+      var t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() { t.style.display = 'none'; }, 3000);
+    }
+
+  </script>
+  <script src="script.js"></script>
+
+</body>
+</html>

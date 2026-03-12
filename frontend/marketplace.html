@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Elevatia – Marketplace</title>
+  <link rel="stylesheet" href="marketplace.css" />
+  <style>
+    /* My Shop Banner */
+    .myshop-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(135deg, #3d1228 0%, #5C1A35 50%, #3d1228 100%);
+      border: 1px solid rgba(255,182,200,0.20);
+      border-radius: 16px;
+      padding: 20px 28px;
+      margin: 24px 40px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .myshop-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .myshop-banner-icon {
+      font-size: 36px;
+      line-height: 1;
+    }
+    .myshop-banner-text h3 {
+      font-size: 16px;
+      font-weight: 800;
+      color: #FFF0F5;
+      margin-bottom: 3px;
+    }
+    .myshop-banner-text p {
+      font-size: 13px;
+      color: rgba(255,240,245,0.50);
+    }
+    .myshop-banner-btn {
+      background: linear-gradient(135deg, #C8385A, #FFB6C8);
+      color: #2D0A1F;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 12px 28px;
+      border-radius: 50px;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 6px 20px rgba(200,56,90,0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+      flex-shrink: 0;
+    }
+    .myshop-banner-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(200,56,90,0.50);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav>
+    <div class="logo">✦ Elevatia</div>
+    <div class="nav-links">
+      <a href="home.html"                       >🏠 Home</a>
+      <a href="marketplace.html" class="active" >🛍️ Marketplace</a>
+      <a href="skillswap.html"                  >🔄 Skill Swap</a>
+      <a href="ideaboard.html"                  >💡 Idea Board</a>
+      <a href="quiz.html"                       >✅ Quiz</a>
+      <a href="myshop.html"                     >🏪 My Shop</a>
+      <a href="profile.html"                    >👤 My Profile</a>
+    </div>
+  </nav>
+
+  <!-- ==================== PAGE HEADER ==================== -->
+  <div class="page-header">
+    <h1>🛍️ Marketplace</h1>
+    <p>Discover real products made by skilled women across India</p>
+  </div>
+
+  <!-- ==================== MY SHOP BANNER ==================== -->
+  <div class="myshop-banner">
+    <div class="myshop-banner-left">
+      <div class="myshop-banner-icon">🏪</div>
+      <div class="myshop-banner-text">
+        <h3>Are you a woman entrepreneur?</h3>
+        <p>Set up your free shop in 3 minutes and reach customers across India</p>
+      </div>
+    </div>
+    <a href="myshop.html" class="myshop-banner-btn">🚀 Set Up My Shop →</a>
+  </div>
+
+  <!-- ==================== SEARCH AND FILTER BAR ==================== -->
+  <div class="section" style="padding-bottom: 0;">
+    <div class="filter-bar">
+
+      <!-- Search box -->
+      <input
+        type="text"
+        class="search-input"
+        id="search-input"
+        placeholder="🔍  Search by name, city or product..."
+        onkeyup="filterShops()"
+      />
+
+      <!-- Category filter buttons -->
+      <div class="filter-buttons">
+        <button class="filter-btn active" onclick="filterByCategory('all', this)">All</button>
+        <button class="filter-btn" onclick="filterByCategory('Textiles', this)">🧵 Textiles</button>
+        <button class="filter-btn" onclick="filterByCategory('Food', this)">🍱 Food</button>
+        <button class="filter-btn" onclick="filterByCategory('Handicrafts', this)">🏺 Handicrafts</button>
+        <button class="filter-btn" onclick="filterByCategory('Beauty', this)">🌿 Beauty</button>
+        <button class="filter-btn" onclick="filterByCategory('Jewellery', this)">💍 Jewellery</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== SHOP CARDS GRID ==================== -->
+  <div class="section">
+    <div class="section-title">✨ Women's Shops Near You</div>
+
+    <div class="shops-grid" id="shops-grid">
+
+      <!-- ── SHOP CARD 1 ── -->
+      <div class="shop-card" data-category="Textiles" data-name="meena handloom madurai silk">
+        <div class="card-top">
+          <span class="category-tag tag-orange">🧵 Textiles</span>
+          <span class="trust-badge">⭐ Verified</span>
+        </div>
+        <div class="shop-name">Meena's Handloom</div>
+        <div class="shop-meta">👤 Meena Devi &nbsp;·&nbsp; 📍 Madurai, TN</div>
+        <div class="shop-desc">Handcrafted silk and cotton textiles made with traditional Madurai weaving techniques.</div>
+        <div class="product-list">
+          <div class="product-row">
+            <span>Silk Dupatta</span>
+            <span class="price">₹450</span>
+          </div>
+          <div class="product-row">
+            <span>Cotton Saree</span>
+            <span class="price">₹800</span>
+          </div>
+          <div class="product-row">
+            <span>Table Runner</span>
+            <span class="price">₹180</span>
+          </div>
+        </div>
+        <div class="card-bottom">
+          <div class="collab-badge badge-teal">🤝 Collaborating</div>
+          <div class="sales-count">42 sales</div>
+        </div>
+        <button class="connect-btn" onclick="showToast('Connected with Meena Devi! 🤝')">
+          Connect
+        </button>
+      </div>
+
+      <!-- ── SHOP CARD 2 ── -->
+      <div class="shop-card" data-category="Food" data-name="priya pickles nashik mango lemon">
+        <div class="card-top">
+          <span class="category-tag tag-green">🍱 Food</span>
+          <span class="trust-badge">⭐ Verified</span>
+        </div>
+        <div class="shop-name">Priya's Pickles</div>
+        <div class="shop-meta">👤 Priya S &nbsp;·&nbsp; 📍 Nashik, MH</div>
+        <div class="shop-desc">Homemade pickles using grandmother's recipes — no preservatives, pure taste.</div>
+        <div class="product-list">
+          <div class="product-row">
+            <span>Mango Pickle 500g</span>
+            <span class="price">₹120</span>
+          </div>
+          <div class="product-row">
+            <span>Lemon Pickle</span>
+            <span class="price">₹90</span>
+          </div>
+          <div class="product-row">
+            <span>Mixed Veg Pickle</span>
+            <span class="price">₹100</span>
+          </div>
+        </div>
+        <div class="card-bottom">
+          <div class="collab-badge badge-rose">🌟 Rising</div>
+          <div class="sales-count">18 sales</div>
+        </div>
+        <button class="connect-btn" onclick="showToast('Connected with Priya S! 🤝')">
+          Connect
+        </button>
+      </div>
+
+      <!-- ── SHOP CARD 3 ── -->
+      <div class="shop-card" data-category="Handicrafts" data-name="kavitha crafts mysore terracotta clay pot">
+        <div class="card-top">
+          <span class="category-tag tag-teal">🏺 Handicrafts</span>
+          <span class="trust-badge">⭐ Verified</span>
+        </div>
+        <div class="shop-name">Kavitha Crafts</div>
+        <div class="shop-meta">👤 Kavitha R &nbsp;·&nbsp; 📍 Mysore, KA</div>
+        <div class="shop-desc">Beautiful terracotta and clay artworks inspired by Mysore's rich cultural heritage.</div>
+        <div class="product-list">
+          <div class="product-row">
+            <span>Terracotta Pot</span>
+            <span class="price">₹250</span>
+          </div>
+          <div class="product-row">
+            <span>Wall Hanging</span>
+            <span class="price">₹380</span>
+          </div>
+          <div class="product-row">
+            <span>Clay Vase</span>
+            <span class="price">₹150</span>
+          </div>
+        </div>
+        <div class="card-bottom">
+          <div class="collab-badge badge-teal">🤝 Collaborating</div>
+          <div class="sales-count">31 sales</div>
+        </div>
+        <button class="connect-btn" onclick="showToast('Connected with Kavitha R! 🤝')">
+          Connect
+        </button>
+      </div>
+
+      <!-- ── SHOP CARD 4 ── -->
+      <div class="shop-card" data-category="Food" data-name="sunita sweets jaipur ghevar ladoo">
+        <div class="card-top">
+          <span class="category-tag tag-green">🍱 Food</span>
+          <span class="trust-badge badge-new">🔄 Building</span>
+        </div>
+        <div class="shop-name">Sunita's Sweets</div>
+        <div class="shop-meta">👤 Sunita K &nbsp;·&nbsp; 📍 Jaipur, RJ</div>
+        <div class="shop-desc">Traditional Rajasthani sweets made fresh at home using pure desi ghee.</div>
+        <div class="product-list">
+          <div class="product-row">
+            <span>Ghevar 500g</span>
+            <span class="price">₹200</span>
+          </div>
+          <div class="product-row">
+            <span>Besan Ladoo</span>
+            <span class="price">₹150</span>
+          </div>
+          <div class="product-row">
+            <span>Churma</span>
+            <span class="price">₹180</span>
+          </div>
+        </div>
+        <div class="card-bottom">
+          <div class="collab-badge badge-rose">🆕 New</div>
+          <div class="sales-count">7 sales</div>
+        </div>
+        <button class="connect-btn" onclick="showToast('Connected with Sunita K! 🤝')">
+          Connect
+        </button>
+      </div>
+
+      <!-- ── SHOP CARD 5 ── -->
+      <div class="shop-card" data-category="Beauty" data-name="fatima beauty wellness hyderabad herbal oil">
+        <div class="card-top">
+          <span class="category-tag tag-purple">🌿 Beauty</span>
+          <span class="trust-badge">⭐ Verified</span>
+        </div>
+        <div class="shop-name">Fatima's Naturals</div>
+        <div class="shop-meta">👤 Fatima B &nbsp;·&nbsp; 📍 Hyderabad, TS</div>
+        <div class="shop-desc">Natural herbal beauty products made from locally sourced herbs and flowers.</div>
+        <div class="product-list">
+          <div class="product-row">
+            <span>Herbal Hair Oil</span>
+            <span class="price">₹220</span>
+          </div>
+          <div class="product-row">
+            <span>Rose Face Pack</span>
+            <span class="price">₹140</span>
+          </div>
+          <div class="product-row">
+            <span>Neem Soap</span>
+            <span class="price">₹60</span>
+          </div>
+        </div>
+        <div class="card-bottom">
+          <div class="collab-badge badge-teal">🤝 Collaborating</div>
+          <div class="sales-count">25 sales</div>
+        </div>
+        <button class="connect-btn" onclick="showToast('Connected with Fatima B! 🤝')">
+          Connect
+        </button>
+      </div>
+
+      <!-- ── SHOP CARD 6 ── -->
+      <div class="shop-card" data-category="Jewellery" data-name="rekha jewellery coimbatore silver bangle">
+        <div class="card-top">
+          <span class="category-tag tag-gold">💍 Jewellery</span>
+          <span class="trust-badge">⭐ Verified</span>
+        </div>
+        <div class="shop-name">Rekha Silver Works</div>
+        <div class="shop-meta">👤 Rekha D &nbsp;·&nbsp; 📍 Coimbatore, TN</div>
+        <div class="shop-desc">Handmade silver jewellery inspired by South Indian temple art and tradition.</div>
+        <div class="product-list">
+          <div class="product-row">
+            <span>Silver Bangle Set</span>
+            <span class="price">₹650</span>
+          </div>
+          <div class="product-row">
+            <span>Oxidised Earrings</span>
+            <span class="price">₹280</span>
+          </div>
+          <div class="product-row">
+            <span>Temple Necklace</span>
+            <span class="price">₹950</span>
+          </div>
+        </div>
+        <div class="card-bottom">
+          <div class="collab-badge badge-rose">🌟 Rising</div>
+          <div class="sales-count">19 sales</div>
+        </div>
+        <button class="connect-btn" onclick="showToast('Connected with Rekha D! 🤝')">
+          Connect
+        </button>
+      </div>
+
+    </div><!-- end shops-grid -->
+
+    <!-- Empty state -->
+    <div class="empty-state" id="empty-state" style="display:none;">
+      <div class="empty-icon">🔍</div>
+      <div class="empty-text">No shops found for your search.</div>
+      <div class="empty-sub">Try a different name, city or category.</div>
+    </div>
+
+  </div><!-- end section -->
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer>
+    <span>✦ Elevatia</span> — Built for women, by women
+    <br>
+    Hack'her'thon 3.0 &nbsp;|&nbsp; Team Elevatia &nbsp;|&nbsp; Sri Venkateswara College of Engineering
+  </footer>
+
+  <!-- ==================== TOAST ==================== -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+
+    var activeCategory = 'all';
+
+    function filterByCategory(category, btn) {
+      activeCategory = category;
+      var buttons = document.querySelectorAll('.filter-btn');
+      buttons.forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      filterShops();
+    }
+
+    function filterShops() {
+      var searchVal = document.getElementById('search-input').value.toLowerCase();
+      var cards     = document.querySelectorAll('.shop-card');
+      var visible   = 0;
+
+      cards.forEach(function(card) {
+        var name     = card.getAttribute('data-name').toLowerCase();
+        var category = card.getAttribute('data-category');
+        var matchSearch   = name.includes(searchVal);
+        var matchCategory = (activeCategory === 'all') || (category === activeCategory);
+
+        if (matchSearch && matchCategory) {
+          card.style.display = 'block';
+          visible++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      document.getElementById('empty-state').style.display =
+        visible === 0 ? 'block' : 'none';
+    }
+
+    var toastTimer;
+    function showToast(message) {
+      var toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.style.display = 'block';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() {
+        toast.style.display = 'none';
+      }, 3000);
+    }
+
+  </script>
+  <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,507 @@
+/* ================================================
+   ELEVATIA — SKILL SWAP PAGE STYLES
+   File: skillswap.css
+   Link this in skillswap.html using:
+   <link rel="stylesheet" href="skillswap.css">
+================================================ */
+
+
+/* ===== 1. RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+/* ===== 2. BODY ===== */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #2D0A1F;
+  color: #FFF0F5;
+}
+
+
+/* ===== 3. NAVBAR ===== */
+nav {
+  background-color: #2D0A1F;
+  border-bottom: 2px solid #FFB6C8;
+  padding: 0 30px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 900;
+  background: linear-gradient(90deg, #FFB6C8, #C8385A);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 1px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #FFF0F5;
+  border: 1px solid rgba(255, 182, 200, 0.35);
+  border-radius: 20px;
+  padding: 7px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  background: linear-gradient(135deg, #C8385A, #FFB6C8);
+  color: #2D0A1F;
+  border-color: transparent;
+}
+
+
+/* ===== 4. PAGE HEADER ===== */
+.page-header {
+  background: linear-gradient(135deg, #2D0A1F 0%, #5C1A35 50%, #2D0A1F 100%);
+  text-align: center;
+  padding: 50px 24px 40px;
+  border-bottom: 1px solid rgba(255, 182, 200, 0.2);
+}
+
+.page-header h1 {
+  font-size: 34px;
+  font-weight: 900;
+  background: linear-gradient(135deg, #ffffff, #FFB6C8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 10px;
+}
+
+.page-header p {
+  font-size: 15px;
+  color: rgba(255, 240, 245, 0.6);
+}
+
+
+/* ===== 5. HOW IT WORKS STRIP ===== */
+.how-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 18px 24px;
+  background: rgba(232, 120, 154, 0.06);
+  border-bottom: 1px solid rgba(232, 120, 154, 0.15);
+  flex-wrap: wrap;
+}
+
+.how-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: rgba(255, 240, 245, 0.7);
+  font-weight: 500;
+}
+
+.how-icon {
+  font-size: 20px;
+}
+
+.how-arrow {
+  font-size: 18px;
+  color: rgba(232, 120, 154, 0.5);
+  font-weight: 700;
+}
+
+
+/* ===== 6. SECTION WRAPPER ===== */
+.section {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+.section-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #FFB6C8;
+  margin-bottom: 22px;
+}
+
+
+/* ===== 7. TAB BUTTONS ===== */
+.tab-row {
+  display: flex;
+  gap: 10px;
+}
+
+.tab-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 182, 200, 0.3);
+  border-radius: 22px;
+  padding: 10px 24px;
+  font-size: 14px;
+  font-weight: 700;
+  color: rgba(255, 240, 245, 0.65);
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.tab-btn:hover {
+  border-color: rgba(255, 182, 200, 0.6);
+  color: #FFB6C8;
+}
+
+.tab-btn.active {
+  background: linear-gradient(135deg, #C8385A, #FFB6C8);
+  border-color: transparent;
+  color: #2D0A1F;
+}
+
+
+/* ===== 8. SWAPS GRID ===== */
+.swaps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+
+/* ===== 9. SWAP CARD ===== */
+.swap-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 182, 200, 0.15);
+  border-radius: 18px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: all 0.25s;
+}
+
+.swap-card:hover {
+  border-color: rgba(232, 120, 154, 0.4);
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+}
+
+/* Matched card looks slightly different */
+.swap-card.matched {
+  border-color: rgba(232, 120, 154, 0.25);
+  opacity: 0.75;
+}
+
+
+/* ===== 10. CARD TOP (name + status) ===== */
+.swap-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.swapper-name {
+  font-size: 16px;
+  font-weight: 800;
+  color: #FFF0F5;
+}
+
+/* Status badges */
+.status-badge {
+  display: inline-block;
+  border-radius: 10px;
+  padding: 3px 12px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.badge-open {
+  background: rgba(255, 182, 200, 0.15);
+  border: 1px solid rgba(255, 182, 200, 0.4);
+  color: #FFB6C8;
+}
+
+.badge-matched {
+  background: rgba(232, 120, 154, 0.15);
+  border: 1px solid rgba(232, 120, 154, 0.4);
+  color: #E8789A;
+}
+
+.swap-location {
+  font-size: 12px;
+  color: rgba(255, 240, 245, 0.45);
+  margin-top: -6px;
+}
+
+
+/* ===== 11. OFFERING / NEEDS ROWS ===== */
+.swap-detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.swap-label {
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 3px 10px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.offering {
+  background: rgba(232, 120, 154, 0.15);
+  border: 1px solid rgba(232, 120, 154, 0.35);
+  color: #E8789A;
+}
+
+.needing {
+  background: rgba(200, 56, 90, 0.15);
+  border: 1px solid rgba(200, 56, 90, 0.35);
+  color: #C8385A;
+}
+
+.swap-value {
+  font-size: 13px;
+  font-weight: 600;
+  color: #FFF0F5;
+  padding-top: 3px;
+}
+
+
+/* ===== 12. SWAP DESCRIPTION ===== */
+.swap-desc {
+  font-size: 12px;
+  color: rgba(255, 240, 245, 0.55);
+  line-height: 1.6;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding-top: 10px;
+}
+
+
+/* ===== 13. REQUEST BUTTON ===== */
+.request-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #E8789A, #B5546A);
+  border: none;
+  border-radius: 12px;
+  padding: 11px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: auto;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.request-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(232, 120, 154, 0.4);
+}
+
+/* Disabled button for matched swaps */
+.matched-btn {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 240, 245, 0.35);
+  cursor: not-allowed;
+}
+
+.matched-btn:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+
+/* ===== 14. POST A SWAP FORM ===== */
+.post-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(232, 120, 154, 0.2);
+  border-radius: 20px;
+  padding: 32px 28px;
+  max-width: 560px;
+}
+
+.post-subtitle {
+  font-size: 14px;
+  color: rgba(255, 240, 245, 0.6);
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #FFB6C8;
+  margin-bottom: 7px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 182, 200, 0.25);
+  border-radius: 12px;
+  padding: 12px 16px;
+  color: #FFF0F5;
+  font-size: 14px;
+  font-family: 'Segoe UI', sans-serif;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: rgba(255, 182, 200, 0.7);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: rgba(255, 240, 245, 0.3);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+/* Post button */
+.post-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #C8385A, #FFB6C8);
+  border: none;
+  border-radius: 14px;
+  padding: 15px;
+  font-size: 15px;
+  font-weight: 800;
+  color: #2D0A1F;
+  cursor: pointer;
+  margin-top: 6px;
+  box-shadow: 0 8px 28px rgba(200, 56, 90, 0.4);
+  transition: all 0.25s;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.post-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(200, 56, 90, 0.55);
+}
+
+
+/* ===== 15. POST SUCCESS MESSAGE ===== */
+.post-success {
+  text-align: center;
+  padding: 50px 24px;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.success-icon {
+  font-size: 56px;
+  margin-bottom: 16px;
+}
+
+.post-success h3 {
+  font-size: 22px;
+  font-weight: 900;
+  color: #FFB6C8;
+  margin-bottom: 10px;
+}
+
+.post-success p {
+  font-size: 14px;
+  color: rgba(255, 240, 245, 0.6);
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.back-btn {
+  background: linear-gradient(135deg, #E8789A, #B5546A);
+  border: none;
+  border-radius: 22px;
+  padding: 12px 28px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.back-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(232, 120, 154, 0.4);
+}
+
+
+/* ===== 16. TOAST NOTIFICATION ===== */
+.toast {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  background: #E8789A;
+  color: #2D0A1F;
+  border-radius: 14px;
+  padding: 14px 22px;
+  font-weight: 700;
+  font-size: 14px;
+  z-index: 9999;
+  box-shadow: 0 8px 28px rgba(232, 120, 154, 0.45);
+  display: none;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+
+/* ===== 17. FOOTER ===== */
+footer {
+  text-align: center;
+  padding: 30px 24px;
+  font-size: 13px;
+  color: rgba(255, 240, 245, 0.3);
+  border-top: 1px solid rgba(255, 182, 200, 0.1);
+  margin-top: 10px;
+  line-height: 1.8;
+}
+
+footer span {
+  color: #FFB6C8;
+}
+
+
+/* ===== 18. MOBILE RESPONSIVE ===== */
+@media (max-width: 600px) {
+  nav             { height: auto; padding: 12px 16px; flex-wrap: wrap; gap: 10px; }
+  .nav-links      { justify-content: center; }
+  .section        { padding: 24px 16px; }
+  .swaps-grid     { grid-template-columns: 1fr; }
+  .page-header h1 { font-size: 26px; }
+  .how-strip      { gap: 10px; }
+  .how-arrow      { display: none; }
+  .post-card      { padding: 22px 18px; }
+}
