@@ -1,38 +1,54 @@
 const pool = require('../config/db');
 
-// Get profile
+// GET profile
 const getProfile = async (req, res) => {
   try {
-    const user = await pool.query(
-      'SELECT id, name, email, city, state, bio, skills, looking_for, badge_level, is_mentor, vouch_count, order_count, photo_url FROM users WHERE id = $1',
+    const result = await pool.query(
+      `SELECT id, name, email, phone_no, dob, 
+       EXTRACT(YEAR FROM AGE(dob)) AS age,
+       city, state, bio, skills, badge_level, 
+       is_mentor, vouch_count, order_count
+       FROM users WHERE id = $1`,
       [req.user.id]
     );
 
-    if (user.rows.length === 0) {
+    if (result.rows.length === 0) {
       return res.status(404).json({ success: false, message: 'User not found' });
     }
 
-    res.status(200).json({ success: true, user: user.rows[0] });
-
+    res.json({ success: true, profile: result.rows[0] });
   } catch (error) {
-    res.status(500).json({ success: false, message: error.message });
+    console.error(error);
+    res.status(500).json({ success: false, message: 'Server error' });
   }
 };
 
-// Update profile
+// PUT update profile
 const updateProfile = async (req, res) => {
   try {
-    const { name, city, state, bio, skills, looking_for, is_mentor } = req.body;
+    const { name, phone_no, dob, city, state, bio, skills, is_mentor } = req.body;
 
-    const updatedUser = await pool.query(
-      'UPDATE users SET name=$1, city=$2, state=$3, bio=$4, skills=$5, looking_for=$6, is_mentor=$7 WHERE id=$8 RETURNING id, name, email, city, state, bio, skills, looking_for, badge_level, is_mentor',
-      [name, city, state, bio, skills, looking_for, is_mentor, req.user.id]
+    const result = await pool.query(
+      `UPDATE users 
+       SET name = COALESCE($1, name),
+           phone_no = COALESCE($2, phone_no),
+           dob = COALESCE($3, dob),
+           city = COALESCE($4, city),
+           state = COALESCE($5, state),
+           bio = COALESCE($6, bio),
+           skills = COALESCE($7, skills),
+           is_mentor = COALESCE($8, is_mentor)
+       WHERE id = $9
+       RETURNING id, name, email, phone_no, dob,
+       EXTRACT(YEAR FROM AGE(dob)) AS age,
+       city, state, bio, skills, badge_level, is_mentor`,
+      [name, phone_no, dob, city, state, bio, skills, is_mentor, req.user.id]
     );
 
-    res.status(200).json({ success: true, message: 'Profile updated!', user: updatedUser.rows[0] });
-
+    res.json({ success: true, profile: result.rows[0] });
   } catch (error) {
-    res.status(500).json({ success: false, message: error.message });
+    console.error(error);
+    res.status(500).json({ success: false, message: 'Server error' });
   }
 };
 

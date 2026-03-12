@@ -1,10 +1,10 @@
 const express = require('express');
 const router = express.Router();
-const { postIdea, getAllIdeas, showInterest } = require('../controllers/ideaController');
+const { postIdea, getIdeas, expressInterest } = require('../controllers/ideaController');
 const { protect } = require('../middleware/authMiddleware');
 
 router.post('/', protect, postIdea);
-router.get('/', getAllIdeas);
-router.post('/:id/interest', protect, showInterest);
+router.get('/', getIdeas);
+router.post('/:id/interest', protect, expressInterest);
 
 module.exports = router;

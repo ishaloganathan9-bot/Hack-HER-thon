@@ -1,0 +1,141 @@
+const pool = require('../config/db');
+
+// GET all users for partner matching
+const getUsers = async (req, res) => {
+  try {
+    const result = await pool.query(
+      `SELECT id, name, city, state, bio, skills, badge_level, is_mentor, vouch_count
+       FROM users 
+       WHERE id != $1
+       ORDER BY vouch_count DESC`,
+      [req.user.id]
+    );
+
+    res.json({ success: true, users: result.rows });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ success: false, message: 'Server error' });
+  }
+};
+
+// POST send partner request
+const sendRequest = async (req, res) => {
+  try {
+    const { to_id } = req.body;
+
+    // check if request already exists
+    const existing = await pool.query(
+      `SELECT * FROM partners 
+       WHERE from_id = $1 AND to_id = $2`,
+      [req.user.id, to_id]
+    );
+
+    if (existing.rows.length > 0) {
+      return res.status(400).json({ success: false, message: 'Request already sent' });
+    }
+
+    const result = await pool.query(
+      `INSERT INTO partners (from_id, to_id, status, created_at)
+       VALUES ($1, $2, 'pending', NOW())
+       RETURNING *`,
+      [req.user.id, to_id]
+    );
+
+    res.status(201).json({ success: true, partner: result.rows[0] });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ success: false, message: 'Server error' });
+  }
+};
+
+// GET all partner requests received
+const getRequests = async (req, res) => {
+  try {
+    const result = await pool.query(
+      `SELECT p.id, p.status, p.created_at,
+       u.name as from_name, u.city, u.state, u.skills
+       FROM partners p
+       JOIN users u ON p.from_id = u.id
+       WHERE p.to_id = $1 AND p.status = 'pending'
+       ORDER BY p.created_at DESC`,
+      [req.user.id]
+    );
+
+    res.json({ success: true, requests: result.rows });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ success: false, message: 'Server error' });
+  }
+};
+
+// PUT accept partner request
+const acceptRequest = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const result = await pool.query(
+      `UPDATE partners 
+       SET status = 'accepted' 
+       WHERE id = $1 AND to_id = $2
+       RETURNING *`,
+      [id, req.user.id]
+    );
+
+    if (result.rows.length === 0) {
+      return res.status(404).json({ success: false, message: 'Request not found' });
+    }
+
+    // get both names
+    const from_user = await pool.query(
+      `SELECT name FROM users WHERE id = $1`,
+      [result.rows[0].from_id]
+    );
+
+    const to_user = await pool.query(
+      `SELECT name FROM users WHERE id = $1`,
+      [req.user.id]
+    );
+
+    // auto post to feed
+    await pool.query(
+      `INSERT INTO feed (user_id, type, message, related_name, congratulations)
+       VALUES ($1, 'partnership', $2, $3, 0)`,
+      [
+        req.user.id,
+        `🤝 ${to_user.rows[0].name} and ${from_user.rows[0].name} are now Business Partners on Elevatia!`,
+        from_user.rows[0].name
+      ]
+    );
+
+    res.json({ success: true, partner: result.rows[0] });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ success: false, message: 'Server error' });
+  }
+};
+
+// PUT decline partner request
+const declineRequest = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const result = await pool.query(
+      `UPDATE partners 
+       SET status = 'declined' 
+       WHERE id = $1 AND to_id = $2
+       RETURNING *`,
+      [id, req.user.id]
+    );
+
+    if (result.rows.length === 0) {
+      return res.status(404).json({ success: false, message: 'Request not found' });
+    }
+
+    res.json({ success: true, message: 'Request declined' });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ success: false, message: 'Server error' });
+  }
+};
+
+module.exports = { getUsers, sendRequest, getRequests, acceptRequest, declineRequest };
