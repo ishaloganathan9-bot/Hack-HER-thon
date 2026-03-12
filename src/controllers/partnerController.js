@@ -73,27 +73,33 @@ const acceptRequest = async (req, res) => {
   try {
     const { id } = req.params;
 
+    // first get the request to find from_id
+    const existing = await pool.query(
+      `SELECT * FROM partners WHERE id = $1`,
+      [id]
+    );
+
+    if (existing.rows.length === 0) {
+      return res.status(404).json({ success: false, message: 'Request not found' });
+    }
+
     const result = await pool.query(
       `UPDATE partners 
        SET status = 'accepted' 
-       WHERE id = $1 AND to_id = $2
+       WHERE id = $1
        RETURNING *`,
-      [id, req.user.id]
+      [id]
     );
-
-    if (result.rows.length === 0) {
-      return res.status(404).json({ success: false, message: 'Request not found' });
-    }
 
     // get both names
     const from_user = await pool.query(
       `SELECT name FROM users WHERE id = $1`,
-      [result.rows[0].from_id]
+      [existing.rows[0].from_id]
     );
 
     const to_user = await pool.query(
       `SELECT name FROM users WHERE id = $1`,
-      [req.user.id]
+      [existing.rows[0].to_id]
     );
 
     // auto post to feed
@@ -101,7 +107,7 @@ const acceptRequest = async (req, res) => {
       `INSERT INTO feed (user_id, type, message, related_name, congratulations)
        VALUES ($1, 'partnership', $2, $3, 0)`,
       [
-        req.user.id,
+        existing.rows[0].to_id,
         `🤝 ${to_user.rows[0].name} and ${from_user.rows[0].name} are now Business Partners on Elevatia!`,
         from_user.rows[0].name
       ]
@@ -122,9 +128,9 @@ const declineRequest = async (req, res) => {
     const result = await pool.query(
       `UPDATE partners 
        SET status = 'declined' 
-       WHERE id = $1 AND to_id = $2
+       WHERE id = $1
        RETURNING *`,
-      [id, req.user.id]
+      [id]
     );
 
     if (result.rows.length === 0) {
