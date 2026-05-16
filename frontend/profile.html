@@ -8,7 +8,6 @@
 </head>
 <body>
 
-  <!-- ==================== NAVBAR ==================== -->
   <nav>
     <div class="logo">✦ Elevatia</div>
     <div class="nav-links">
@@ -18,21 +17,18 @@
       <a href="ideaboard.html">💡 Idea Board</a>
       <a href="quiz.html">✅ Quiz</a>
       <a href="profile.html" class="active">👤 My Profile</a>
+      <a href="#" onclick="logout()">🚪 Logout</a>
     </div>
   </nav>
 
-  <!-- ==================== PAGE HEADER ==================== -->
   <div class="page-header">
-    <h1>👤 My Profile </h1>
+    <h1>👤 My Profile</h1>
   </div>
 
-  <!-- ==================== SETUP FORM ==================== -->
   <div class="section" id="setup-section">
     <div class="form-card">
-
       <h2>Set Up Your Profile</h2>
       <p class="form-subtitle">Fill in the details below to create your profile!</p>
-
       <div class="form-steps">
         <div class="form-step-dot active"></div>
         <div class="form-step-line"></div>
@@ -40,20 +36,15 @@
         <div class="form-step-line"></div>
         <div class="form-step-dot"></div>
       </div>
-
-      <!-- Your Name -->
       <div class="form-group">
         <label for="input-name">Your Name *</label>
         <input type="text" id="input-name" placeholder="e.g. Meena Devi" />
       </div>
-
-      <!-- Date of Birth -->
       <div class="form-group">
         <label for="input-dob">Date of Birth</label>
         <input type="date" id="input-dob" />
+        <small id="age-display" style="color:#FFB6C8; font-weight:700;"></small>
       </div>
-
-      <!-- City and State -->
       <div class="form-row">
         <div class="form-group">
           <label for="input-city">City</label>
@@ -64,74 +55,61 @@
           <input type="text" id="input-state" placeholder="e.g. Tamil Nadu" />
         </div>
       </div>
-
-      <!-- Email -->
-      <div class="form-group">
-        <label for="input-email">Email Address</label>
-        <input type="email" id="input-email" placeholder="e.g. meena@gmail.com" />
-      </div>
-
-      <!-- Phone -->
       <div class="form-group">
         <label for="input-phone">Phone Number</label>
         <input type="tel" id="input-phone" placeholder="e.g. 9876543210" />
       </div>
-
-      <!-- Bio -->
       <div class="form-group">
         <label for="input-desc">Bio</label>
         <textarea id="input-desc" placeholder="Tell about yourself and your skills....."></textarea>
       </div>
-
-      <button class="btn-golive" onclick="setupProfile()">
-        👤 Set Up Profile
-      </button>
-
+      <button class="btn-golive" onclick="setupProfile()">👤 Set Up Profile</button>
     </div>
   </div>
 
-  <!-- ==================== LIVE PROFILE ==================== -->
   <div class="section profile-live" id="live-section" style="display:none;">
 
-    <div style="
-      background: linear-gradient(135deg, rgba(200,56,90,0.15), rgba(255,182,200,0.10));
-      border: 1px solid rgba(255,182,200,0.35);
-      border-radius: 14px;
-      padding: 16px 20px;
-      margin-bottom: 20px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    ">
+    <div style="background:linear-gradient(135deg,rgba(200,56,90,0.15),rgba(255,182,200,0.10));border:1px solid rgba(255,182,200,0.35);border-radius:14px;padding:16px 20px;margin-bottom:20px;display:flex;align-items:center;gap:12px;">
       <span style="font-size:28px;">🎉</span>
       <div>
-        <div style="font-size:15px; font-weight:800; color:#FFB6C8; margin-bottom:3px;">Profile Created Successfully!</div>
-        <div style="font-size:13px; color:rgba(255,240,245,0.65);">Your profile is now live on Elevatia. Welcome aboard! 🌸</div>
-      </div>
-    </div>
-
-    <div class="mini-stat">
-        <div class="mini-stat-value">0</div>
-        <div class="mini-stat-label">Connections</div>
-      </div>
-      <div class="mini-stat">
-        <div class="mini-stat-value">100%</div>
-        <div class="mini-stat-label">Profile Complete</div>
+        <div style="font-size:15px;font-weight:800;color:#FFB6C8;margin-bottom:3px;">Profile Updated Successfully!</div>
+        <div style="font-size:13px;color:rgba(255,240,245,0.65);">Your profile is now live on Elevatia. Welcome aboard! 🌸</div>
       </div>
     </div>
 
     <div class="profile-top-card">
       <div class="profile-avatar" id="live-avatar">M</div>
-        <div class="badge-row">
-          <span class="badge badge-green">🟢 Active</span>
-          <span class="badge badge-orange">🆕 New Member</span>
-        </div>
+      <div class="badge-row">
+        <span class="badge badge-green">🟢 Active</span>
+        <span class="badge badge-orange" id="live-badge">🆕 New Member</span>
       </div>
     </div>
 
-    <!-- Description -->
     <div style="margin-top:20px;">
-      <p id="live-desc"></p>
+      <p id="live-name"     style="font-size:20px;font-weight:800;color:#FFB6C8;"></p>
+      <p id="live-age"      style="font-size:14px;color:rgba(255,240,245,0.7);"></p>
+      <p id="live-location" style="font-size:14px;color:rgba(255,240,245,0.7);"></p>
+      <p id="live-phone"    style="font-size:14px;color:rgba(255,240,245,0.7);"></p>
+      <p id="live-desc"     style="margin-top:10px;"></p>
+    </div>
+
+    <!-- ── MY PARTNERS ── -->
+    <div id="my-partners-section" style="margin-top:32px;display:none;">
+      <div style="font-size:18px;font-weight:800;color:#FFB6C8;margin-bottom:16px;">🤝 My Partners</div>
+      <div id="my-partners-list"></div>
+    </div>
+
+    <!-- ── PARTNER REQUESTS ── -->
+    <div id="partner-requests-section" style="margin-top:32px;display:none;">
+      <div style="font-size:18px;font-weight:800;color:#FFB6C8;margin-bottom:16px;">📩 Partner Requests</div>
+      <div id="partner-requests-list"></div>
+    </div>
+
+    <div style="margin-top:20px;">
+      <button class="btn-golive" onclick="
+        document.getElementById('live-section').style.display='none';
+        document.getElementById('setup-section').style.display='block';
+      ">✏️ Edit Profile</button>
     </div>
 
   </div>
@@ -144,70 +122,216 @@
 
   <div class="toast" id="toast"></div>
 
-<script>
+  <script src="script.js"></script>
+  <script>
 
-function setupProfile() {
+    document.getElementById('input-dob').addEventListener('change', function() {
+      const dob   = new Date(this.value);
+      const today = new Date();
+      const age   = today.getFullYear() - dob.getFullYear();
+      document.getElementById('age-display').textContent = 'Age: ' + age + ' years';
+    });
 
-var name = document.getElementById('input-name').value.trim();
-var dob = document.getElementById('input-dob').value;
-var biz = document.getElementById('input-biz').value.trim();
-var city = document.getElementById('input-city').value.trim();
-var state = document.getElementById('input-state').value.trim();
-var category = document.getElementById('input-category').value;
-var phone = document.getElementById('input-phone').value.trim();
-var desc = document.getElementById('input-desc').value.trim();
+    async function loadProfile() {
+      const token = localStorage.getItem('token');
+      if (!token) return;
+      try {
+        const response = await fetch(`${BASE_URL}/api/profile`, {
+          headers: { 'Authorization': 'Bearer ' + token }
+        });
+        const data = await response.json();
+        if (data.success) {
+          const p = data.profile;
+          document.getElementById('input-name').value  = p.name     || '';
+          document.getElementById('input-city').value  = p.city     || '';
+          document.getElementById('input-state').value = p.state    || '';
+          document.getElementById('input-phone').value = p.phone_no || '';
+          document.getElementById('input-desc').value  = p.bio      || '';
+          if (p.dob) {
+            document.getElementById('input-dob').value = p.dob.split('T')[0];
+            document.getElementById('age-display').textContent = 'Age: ' + p.age + ' years';
+          }
+          if (p.name) {
+            document.getElementById('live-avatar').textContent   = p.name.charAt(0).toUpperCase();
+            document.getElementById('live-name').textContent     = p.name;
+            document.getElementById('live-age').textContent      = p.age ? 'Age: ' + p.age + ' years' : '';
+            document.getElementById('live-location').textContent = '📍 ' + (p.city || '') + (p.state ? ', ' + p.state : '');
+            document.getElementById('live-phone').textContent    = '📞 ' + (p.phone_no || 'Not provided');
+            document.getElementById('live-desc').textContent     = p.bio || '';
+            if (p.badge_level) document.getElementById('live-badge').textContent = '🏅 ' + p.badge_level;
+            document.getElementById('setup-section').style.display = 'none';
+            document.getElementById('live-section').style.display  = 'block';
+          }
+        }
+      } catch (error) {
+        console.log('Could not load profile');
+      }
+    }
 
-if (!name) { showToast('⚠️ Please enter your name!'); return; }
-if (!biz) { showToast('⚠️ Please enter your business name!'); return; }
-if (!category) { showToast('⚠️ Please select a category!'); return; }
+    async function loadMyPartners() {
+      const token = localStorage.getItem('token');
+      if (!token) return;
+      try {
+        const res  = await fetch(`${BASE_URL}/api/partners/my-partners`, {
+          headers: { 'Authorization': 'Bearer ' + token }
+        });
+        const data = await res.json();
+        if (data.success && data.partners.length > 0) {
+          document.getElementById('my-partners-section').style.display = 'block';
+          document.getElementById('my-partners-list').innerHTML = data.partners.map(p => `
+            <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,182,200,0.15);border-radius:14px;padding:16px 20px;margin-bottom:12px;">
+              <div style="display:flex;align-items:center;gap:16px;margin-bottom:12px;">
+                <div style="width:45px;height:45px;border-radius:50%;background:linear-gradient(135deg,#C8385A,#FFB6C8);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:white;flex-shrink:0;">
+                  ${p.name.charAt(0).toUpperCase()}
+                </div>
+                <div style="flex:1;">
+                  <div style="font-size:15px;font-weight:800;color:#FFF0F5;margin-bottom:4px;">${p.name}</div>
+                  <div style="font-size:12px;color:rgba(255,240,245,0.45);">📍 ${p.city || ''} ${p.state ? ', ' + p.state : ''}</div>
+                  <div style="font-size:12px;color:rgba(255,240,245,0.45);">Skills: ${p.skills ? p.skills.join(', ') : 'Not listed'}</div>
+                  <div style="font-size:12px;color:rgba(255,240,245,0.45);">📧 ${p.email}</div>
+                </div>
+                <div style="background:rgba(46,204,113,0.15);border:1px solid rgba(46,204,113,0.3);border-radius:8px;padding:4px 10px;font-size:12px;font-weight:700;color:#2ecc71;">
+                  ✅ Partner
+                </div>
+              </div>
+              <a href="mailto:${p.email}" style="display:inline-block;background:linear-gradient(135deg,#C8385A,#ff6b9d);border-radius:10px;padding:8px 18px;font-size:13px;font-weight:800;color:white;text-decoration:none;">
+                📧 Email ${p.name.split(' ')[0]}
+              </a>
+            </div>
+          `).join('');
+        }
+      } catch (err) {
+        console.log('Could not load partners');
+      }
+    }
 
-document.getElementById('live-biz-name').textContent = biz;
-document.getElementById('live-category').textContent = category;
+    async function loadPartnerRequests() {
+      const token = localStorage.getItem('token');
+      if (!token) return;
+      try {
+        const res  = await fetch(`${BASE_URL}/api/partners/requests`, {
+          headers: { 'Authorization': 'Bearer ' + token }
+        });
+        const data = await res.json();
+        if (data.success && data.requests.length > 0) {
+          document.getElementById('partner-requests-section').style.display = 'block';
+          document.getElementById('partner-requests-list').innerHTML = data.requests.map(r => `
+            <div id="request-${r.id}" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,182,200,0.15);border-radius:14px;padding:16px 20px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+              <div style="flex:1;">
+                <div style="font-size:15px;font-weight:800;color:#FFF0F5;margin-bottom:4px;">🤝 ${r.from_name}</div>
+                <div style="font-size:12px;color:rgba(255,240,245,0.45);">📍 ${r.city || ''} · Skills: ${r.skills ? r.skills.join(', ') : 'Not listed'}</div>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <button onclick="acceptRequest(${r.id})" style="background:linear-gradient(135deg,#2ecc71,#27ae60);border:none;border-radius:10px;padding:8px 16px;font-size:13px;font-weight:800;color:white;cursor:pointer;">✅ Accept</button>
+                <button onclick="declineRequest(${r.id})" style="background:rgba(200,56,90,0.2);border:1px solid rgba(200,56,90,0.4);border-radius:10px;padding:8px 16px;font-size:13px;font-weight:800;color:#FFB6C8;cursor:pointer;">❌ Decline</button>
+              </div>
+            </div>
+          `).join('');
+        }
+      } catch (err) {
+        console.log('Could not load partner requests');
+      }
+    }
 
-document.getElementById('live-meta').innerHTML =
-'👤 ' + name + ' · 📍 ' + (city || 'India') + (state ? ', ' + state : '');
+    async function acceptRequest(requestId) {
+      const token = localStorage.getItem('token');
+      try {
+        const res  = await fetch(`${BASE_URL}/api/partners/${requestId}/accept`, {
+          method: 'PUT',
+          headers: { 'Authorization': 'Bearer ' + token }
+        });
+        const data = await res.json();
+        if (data.success) {
+          showToast('🎉 Partner request accepted!');
+          document.getElementById('request-' + requestId).outerHTML =
+            `<div style="background:rgba(46,204,113,0.10);border:1px solid rgba(46,204,113,0.3);border-radius:14px;padding:14px 20px;margin-bottom:12px;font-size:14px;font-weight:700;color:#2ecc71;">✅ You are now partners!</div>`;
+          loadMyPartners();
+        } else {
+          showToast('⚠️ ' + data.message);
+        }
+      } catch (err) {
+        showToast('⚠️ Cannot connect to server!');
+      }
+    }
 
-document.getElementById('live-avatar').textContent =
-name.charAt(0).toUpperCase();
+    async function declineRequest(requestId) {
+      const token = localStorage.getItem('token');
+      try {
+        const res  = await fetch(`${BASE_URL}/api/partners/${requestId}/decline`, {
+          method: 'PUT',
+          headers: { 'Authorization': 'Bearer ' + token }
+        });
+        const data = await res.json();
+        if (data.success) {
+          showToast('Request declined');
+          document.getElementById('request-' + requestId).remove();
+        } else {
+          document.getElementById('request-' + requestId).remove();
+          showToast('Request removed');
+        }
+      } catch (err) {
+        document.getElementById('request-' + requestId).remove();
+        showToast('Request removed');
+      }
+    }
 
-document.getElementById('live-desc').textContent =
-desc || 'A passionate entrepreneur from ' + (city || 'India') + '.';
+    async function setupProfile() {
+      const token = localStorage.getItem('token');
+      if (!token) { showToast('⚠️ Please login first!'); window.location.href = 'login.html'; return; }
+      const name  = document.getElementById('input-name').value.trim();
+      const dob   = document.getElementById('input-dob').value;
+      const city  = document.getElementById('input-city').value.trim();
+      const state = document.getElementById('input-state').value.trim();
+      const phone = document.getElementById('input-phone').value.trim();
+      const bio   = document.getElementById('input-desc').value.trim();
+      if (!name) { showToast('⚠️ Please enter your name!'); return; }
+      try {
+        showToast('Saving profile...');
+        const response = await fetch(`${BASE_URL}/api/profile`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+          body: JSON.stringify({ name, dob: dob || null, city, state, phone_no: phone, bio })
+        });
+        const data = await response.json();
+        if (data.success) {
+          const p = data.profile;
+          document.getElementById('live-avatar').textContent   = name.charAt(0).toUpperCase();
+          document.getElementById('live-name').textContent     = p.name;
+          document.getElementById('live-age').textContent      = p.age ? 'Age: ' + p.age + ' years' : '';
+          document.getElementById('live-location').textContent = '📍 ' + (p.city || '') + (p.state ? ', ' + p.state : '');
+          document.getElementById('live-phone').textContent    = '📞 ' + (p.phone_no || 'Not provided');
+          document.getElementById('live-desc').textContent     = p.bio || '';
+          if (p.badge_level) document.getElementById('live-badge').textContent = '🏅 ' + p.badge_level;
+          document.getElementById('setup-section').style.display = 'none';
+          document.getElementById('live-section').style.display  = 'block';
+          loadMyPartners();
+          loadPartnerRequests();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          showToast('✅ Profile saved successfully!');
+        } else {
+          showToast('⚠️ ' + data.message);
+        }
+      } catch (error) {
+        showToast('⚠️ Cannot connect to server!');
+      }
+    }
 
-document.getElementById('sum-biz').textContent = biz;
-document.getElementById('sum-owner').textContent = name;
-document.getElementById('sum-cat').textContent = category;
-document.getElementById('sum-loc').textContent =
-(city || '') + (state ? ', ' + state : '');
+    var toastTimer;
+    function showToast(message) {
+      var toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.style.display = 'block';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() { toast.style.display = 'none'; }, 3000);
+    }
 
-document.getElementById('sum-phone').textContent =
-phone || 'Not provided';
+    // ── KEY FIX: call partners AFTER profile loads ──
+    loadProfile().then(() => {
+      loadMyPartners();
+      loadPartnerRequests();
+    });
 
-var today = new Date();
-
-document.getElementById('sum-date').textContent =
-today.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
-
-document.getElementById('setup-section').style.display='none';
-document.getElementById('live-section').style.display='block';
-
-window.scrollTo({top:0,behavior:'smooth'});
-}
-
-var toastTimer;
-
-function showToast(message){
-var toast=document.getElementById('toast');
-toast.textContent=message;
-toast.style.display='block';
-clearTimeout(toastTimer);
-toastTimer=setTimeout(function(){
-toast.style.display='none';
-},3000);
-}
-
-</script>
-
-<script src="script.js"></script>
+  </script>
 
 </body>
 </html>

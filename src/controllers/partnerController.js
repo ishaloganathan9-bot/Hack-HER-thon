@@ -1,6 +1,5 @@
 const pool = require('../config/db');
 
-// GET all users for partner matching
 const getUsers = async (req, res) => {
   try {
     const result = await pool.query(
@@ -10,7 +9,6 @@ const getUsers = async (req, res) => {
        ORDER BY vouch_count DESC`,
       [req.user.id]
     );
-
     res.json({ success: true, users: result.rows });
   } catch (error) {
     console.error(error);
@@ -18,29 +16,22 @@ const getUsers = async (req, res) => {
   }
 };
 
-// POST send partner request
 const sendRequest = async (req, res) => {
   try {
     const { to_id } = req.body;
-
-    // check if request already exists
     const existing = await pool.query(
-      `SELECT * FROM partners 
-       WHERE from_id = $1 AND to_id = $2`,
+      `SELECT * FROM partners WHERE from_id = $1 AND to_id = $2`,
       [req.user.id, to_id]
     );
-
     if (existing.rows.length > 0) {
       return res.status(400).json({ success: false, message: 'Request already sent' });
     }
-
     const result = await pool.query(
       `INSERT INTO partners (from_id, to_id, status, created_at)
        VALUES ($1, $2, 'pending', NOW())
        RETURNING *`,
       [req.user.id, to_id]
     );
-
     res.status(201).json({ success: true, partner: result.rows[0] });
   } catch (error) {
     console.error(error);
@@ -48,7 +39,6 @@ const sendRequest = async (req, res) => {
   }
 };
 
-// GET all partner requests received
 const getRequests = async (req, res) => {
   try {
     const result = await pool.query(
@@ -60,7 +50,6 @@ const getRequests = async (req, res) => {
        ORDER BY p.created_at DESC`,
       [req.user.id]
     );
-
     res.json({ success: true, requests: result.rows });
   } catch (error) {
     console.error(error);
@@ -68,41 +57,46 @@ const getRequests = async (req, res) => {
   }
 };
 
-// PUT accept partner request
+// GET my accepted partners — includes email
+const getMyPartners = async (req, res) => {
+  try {
+    const result = await pool.query(
+      `SELECT u.id, u.name, u.city, u.state, u.skills, u.badge_level, u.email, p.created_at
+       FROM partners p
+       JOIN users u ON (
+         (p.from_id = $1 AND p.to_id = u.id)
+         OR
+         (p.to_id = $1 AND p.from_id = u.id)
+       )
+       WHERE p.status = 'accepted'
+       ORDER BY p.created_at DESC`,
+      [req.user.id]
+    );
+    res.json({ success: true, partners: result.rows });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ success: false, message: 'Server error' });
+  }
+};
+
 const acceptRequest = async (req, res) => {
   try {
     const { id } = req.params;
-
-    // first get the request to find from_id
     const existing = await pool.query(
-      `SELECT * FROM partners WHERE id = $1`,
-      [id]
+      `SELECT * FROM partners WHERE id = $1`, [id]
     );
-
     if (existing.rows.length === 0) {
       return res.status(404).json({ success: false, message: 'Request not found' });
     }
-
     const result = await pool.query(
-      `UPDATE partners 
-       SET status = 'accepted' 
-       WHERE id = $1
-       RETURNING *`,
-      [id]
+      `UPDATE partners SET status = 'accepted' WHERE id = $1 RETURNING *`, [id]
     );
-
-    // get both names
     const from_user = await pool.query(
-      `SELECT name FROM users WHERE id = $1`,
-      [existing.rows[0].from_id]
+      `SELECT name FROM users WHERE id = $1`, [existing.rows[0].from_id]
     );
-
     const to_user = await pool.query(
-      `SELECT name FROM users WHERE id = $1`,
-      [existing.rows[0].to_id]
+      `SELECT name FROM users WHERE id = $1`, [existing.rows[0].to_id]
     );
-
-    // auto post to feed
     await pool.query(
       `INSERT INTO feed (user_id, type, message, related_name, congratulations)
        VALUES ($1, 'partnership', $2, $3, 0)`,
@@ -112,7 +106,6 @@ const acceptRequest = async (req, res) => {
         from_user.rows[0].name
       ]
     );
-
     res.json({ success: true, partner: result.rows[0] });
   } catch (error) {
     console.error(error);
@@ -120,23 +113,15 @@ const acceptRequest = async (req, res) => {
   }
 };
 
-// PUT decline partner request
 const declineRequest = async (req, res) => {
   try {
     const { id } = req.params;
-
     const result = await pool.query(
-      `UPDATE partners 
-       SET status = 'declined' 
-       WHERE id = $1
-       RETURNING *`,
-      [id]
+      `UPDATE partners SET status = 'declined' WHERE id = $1 RETURNING *`, [id]
     );
-
     if (result.rows.length === 0) {
       return res.status(404).json({ success: false, message: 'Request not found' });
     }
-
     res.json({ success: true, message: 'Request declined' });
   } catch (error) {
     console.error(error);
@@ -144,4 +129,4 @@ const declineRequest = async (req, res) => {
   }
 };
 
-module.exports = { getUsers, sendRequest, getRequests, acceptRequest, declineRequest };
+module.exports = { getUsers, sendRequest, getRequests, getMyPartners, acceptRequest, declineRequest };
